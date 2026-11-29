@@ -29,10 +29,10 @@ from pathlib import Path
 import sys
 
 # Replace CATALOG with your catalog. The code path is found from this notebook's folder
-# (TradingCS483/notebooks), so it works from any team member's Git folder or bundle sync.
+# (notebooks/ at the repo root), so it works from any team member's Git folder or bundle sync.
 CATALOG = "dataset" # catalog name
 repo = next((p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "tradingcs483").exists()), None)
-assert repo is not None, "run this notebook from TradingCS483/notebooks so the package can be found"
+assert repo is not None, "run this notebook from the repo's notebooks/ folder so src/tradingcs483 can be found"
 
 root = (
     f"/Volumes/{CATALOG}/source_data/"

@@ -34,7 +34,7 @@ Prepared November 14, 2026 (America/Chicago). Raw machine-readable reports use U
 ## Reproduce
 
 ```bash
-python -m pip install -e '.[local,dev]'
+python -m pip install -r requirements-local.txt
 python -m pytest -q
 python -m tradingcs483 demo --config configs/demo.yaml
 ```

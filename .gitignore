@@ -1,13 +1,31 @@
+# OS / editors
 .DS_Store
+.vscode
+.ipynb_checkpoints/
+
+# Python
 .venv/
-__pycache__
+.venv-local/
+__pycache__/
 *.pyc
+.pytest_cache/
+*.egg-info/
+
+# secrets
 .env
+
+# Databricks
 .databricks/
+.databricks
+
+# data and generated outputs
 data/
+artifacts/
+spark-warehouse/
+metastore_db/
+derby.log
 *.csv
 *.parquet
 *.zip
-
-.databricks
-.vscode
+# small checked-in example outputs are allowed
+!examples/**/*.csv

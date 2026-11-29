@@ -6,3 +6,7 @@ examples
 __pycache__
 .pytest_cache
 *.egg-info
+.venv-local
+.databricks
+docs/project
+*.pdf

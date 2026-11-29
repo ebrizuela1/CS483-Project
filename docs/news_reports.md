@@ -8,7 +8,7 @@ Full publisher news articles and analyst research PDFs are not downloaded by thi
 ## Run
 
 ```bash
-python -m pip install -e '.[local,dev]'
+python -m pip install -r requirements-local.txt
 python -m tradingcs483 news --config configs/pilot.yaml
 export SEC_USER_AGENT='TradingCS483 your-actual-email@example.edu'
 python -m tradingcs483 filings --config configs/pilot.yaml
