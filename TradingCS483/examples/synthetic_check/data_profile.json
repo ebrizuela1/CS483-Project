@@ -1,0 +1,74 @@
+{
+  "clean_bar_rows": 5032,
+  "coverage_by_symbol": [
+    {
+      "first_date": "2020-01-02",
+      "last_date": "2024-12-31",
+      "observed_sessions": 1258,
+      "symbol": "BBB",
+      "usable_sessions": 1258
+    },
+    {
+      "first_date": "2020-01-02",
+      "last_date": "2024-12-31",
+      "observed_sessions": 1258,
+      "symbol": "CCC",
+      "usable_sessions": 1258
+    },
+    {
+      "first_date": "2020-01-02",
+      "last_date": "2024-12-31",
+      "observed_sessions": 1258,
+      "symbol": "AAA",
+      "usable_sessions": 1258
+    },
+    {
+      "first_date": "2020-01-02",
+      "last_date": "2024-12-31",
+      "observed_sessions": 1258,
+      "symbol": "SPY",
+      "usable_sessions": 1258
+    }
+  ],
+  "daily_rows": 5032,
+  "duplicate_rows_removed": 0,
+  "elapsed_seconds": 5.8912407659991,
+  "feed": "synthetic",
+  "input_rows_per_second": 854.149439799142,
+  "interval": "1Day",
+  "invalid_rows": 0,
+  "inventory": {
+    "measured_at_utc": "2026-11-15T02:33:45.177977+00:00",
+    "stages": {
+      "bronze": {
+        "bytes": 255109,
+        "files": 8
+      },
+      "gold": {
+        "bytes": 910592,
+        "files": 22
+      },
+      "models": {
+        "bytes": 33602,
+        "files": 42
+      },
+      "reports": {
+        "bytes": 74364,
+        "files": 17
+      },
+      "silver": {
+        "bytes": 1074080,
+        "files": 288
+      }
+    }
+  },
+  "measured_at_utc": "2026-11-15T02:33:45.168162+00:00",
+  "raw_rows_in_scope": 5032,
+  "requested_symbols": [
+    "AAA",
+    "BBB",
+    "CCC",
+    "SPY"
+  ],
+  "source": "synthetic"
+}

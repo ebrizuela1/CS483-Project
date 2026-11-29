@@ -1,0 +1,25 @@
+{
+  "measured_at_utc": "2026-11-15T02:34:29.625770+00:00",
+  "stages": {
+    "bronze": {
+      "files": 8,
+      "bytes": 255109
+    },
+    "silver": {
+      "files": 288,
+      "bytes": 1074080
+    },
+    "gold": {
+      "files": 22,
+      "bytes": 910592
+    },
+    "models": {
+      "files": 83,
+      "bytes": 67275
+    },
+    "reports": {
+      "files": 30,
+      "bytes": 147102
+    }
+  }
+}

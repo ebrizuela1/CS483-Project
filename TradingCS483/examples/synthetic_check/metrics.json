@@ -1,0 +1,205 @@
+{
+  "config": {
+    "adjustment": "all",
+    "benchmark": "SPY",
+    "calibration_end": "2024-01-01",
+    "cost_bps_per_side": 10.0,
+    "end": "2025-01-01",
+    "feed": "synthetic",
+    "interval": "1Day",
+    "interval_alpha": 0.1,
+    "max_depth": 3,
+    "min_instances_per_node": 20,
+    "min_minute_coverage": 0.5,
+    "min_partition_rows": 100,
+    "min_validation_trades": 10,
+    "name": "synthetic_software_check",
+    "probability_thresholds": [
+      0.5,
+      0.6
+    ],
+    "provider": "synthetic",
+    "return_thresholds": [
+      0.0,
+      0.002
+    ],
+    "root": "/workspace/scratch/60472f28e65e/TradingCS483/data/demo",
+    "seed": 483,
+    "shuffle_partitions": 4,
+    "spark_master": "local[2]",
+    "start": "2020-01-01",
+    "strict_outcomes": true,
+    "symbols": [
+      "AAA",
+      "BBB",
+      "CCC",
+      "SPY"
+    ],
+    "symbols_file": null,
+    "train_end": "2022-01-01",
+    "trees": 8,
+    "validation_end": "2023-01-01"
+  },
+  "created_at_utc": "2026-11-15T02:33:54.268065+00:00",
+  "data_kind": "synthetic",
+  "feature_columns": [
+    "ret_1",
+    "ret_5",
+    "ret_20",
+    "ret_60",
+    "sma_gap_5",
+    "sma_gap_20",
+    "sma_gap_60",
+    "volatility_20",
+    "volume_ratio_20",
+    "range_ratio",
+    "day_return",
+    "rsi_14",
+    "log_trend_20",
+    "trend_fit_r2_20",
+    "benchmark_ret_1",
+    "benchmark_ret_20",
+    "benchmark_volatility_20"
+  ],
+  "input_manifest_sha256": "2df3e5ac5518af5be1c2b18293704b7ec0a3957ff4944a991f867a86fcbe5fd5",
+  "interval": {
+    "alpha": 0.1,
+    "calibration_rows": 747,
+    "interpretation": "Empirical pooled residual interval; no time-series coverage guarantee.",
+    "radius": 0.01578093665124143
+  },
+  "mean_train_return": 0.00038311727383433106,
+  "partitions": {
+    "calibration": {
+      "first_signal_date": "2023-01-03",
+      "last_outcome_date": "2023-12-29",
+      "last_signal_date": "2023-12-28",
+      "missing_outcomes": 0,
+      "rows": 747
+    },
+    "test": {
+      "first_signal_date": "2024-01-02",
+      "last_outcome_date": "2024-12-31",
+      "last_signal_date": "2024-12-30",
+      "missing_outcomes": 0,
+      "rows": 753
+    },
+    "train": {
+      "first_signal_date": "2020-03-30",
+      "last_outcome_date": "2021-12-31",
+      "last_signal_date": "2021-12-30",
+      "missing_outcomes": 0,
+      "rows": 1332
+    },
+    "validation": {
+      "first_signal_date": "2022-01-03",
+      "last_outcome_date": "2022-12-30",
+      "last_signal_date": "2022-12-29",
+      "missing_outcomes": 0,
+      "rows": 750
+    }
+  },
+  "policy": {
+    "enabled": false,
+    "probability_threshold": 1.0,
+    "reason": "No validation candidate exceeded cash with the minimum trade count.",
+    "return_threshold": 1.0
+  },
+  "portfolio_metrics": {
+    "cash": {
+      "annualized_return": 0.0,
+      "annualized_volatility": 0.0,
+      "max_drawdown": 0.0,
+      "positive_session_fraction": 0.0,
+      "sessions": 251,
+      "sharpe_zero_cash_rate": null,
+      "total_return": 0.0
+    },
+    "eligible_equal_weight_intraday": {
+      "annualized_return": -0.45222232481454017,
+      "annualized_volatility": 0.10759722468672166,
+      "max_drawdown": -0.47275516229533066,
+      "positive_session_fraction": 0.38645418326693226,
+      "sessions": 251,
+      "sharpe_zero_cash_rate": -5.53346209261423,
+      "total_return": -0.4509124294248701
+    },
+    "momentum_intraday": {
+      "annualized_return": -0.13408391096089434,
+      "annualized_volatility": 0.06961033039311701,
+      "max_drawdown": -0.18645205129467202,
+      "positive_session_fraction": 0.3705179282868526,
+      "sessions": 251,
+      "sharpe_zero_cash_rate": -2.0329023939390463,
+      "total_return": -0.1335890728964939
+    },
+    "strategy": {
+      "annualized_return": 0.0,
+      "annualized_volatility": 0.0,
+      "max_drawdown": 0.0,
+      "positive_session_fraction": 0.0,
+      "sessions": 251,
+      "sharpe_zero_cash_rate": null,
+      "total_return": 0.0
+    }
+  },
+  "predictive_metrics": {
+    "test": {
+      "brier_score": 0.24518207942568324,
+      "classifier_accuracy": 0.5551128818061088,
+      "constant_train_mean_rmse": 0.009707413596338952,
+      "empirical_interval_coverage": 0.897742363877822,
+      "mae": 0.007692778444721617,
+      "positive_label_fraction": 0.4767596281540505,
+      "return_direction_accuracy": 0.545816733067729,
+      "rmse": 0.00961951428948551,
+      "roc_auc": 0.5731728009275624,
+      "rows": 753,
+      "zero_return_rmse": 0.009685408749645921
+    },
+    "validation": {
+      "brier_score": 0.25251178145155484,
+      "classifier_accuracy": 0.5253333333333333,
+      "constant_train_mean_rmse": 0.0093974025096248,
+      "empirical_interval_coverage": 0.9026666666666666,
+      "mae": 0.007491161707665486,
+      "positive_label_fraction": 0.52,
+      "return_direction_accuracy": 0.5506666666666666,
+      "rmse": 0.009485745193203072,
+      "roc_auc": 0.5308725071225072,
+      "rows": 750,
+      "zero_return_rmse": 0.009391868376112198
+    }
+  },
+  "python_version": "3.12.14",
+  "run_id": "verified_synthetic",
+  "spark_version": "4.0.1",
+  "synthetic": true,
+  "test_trades": 0,
+  "validation_candidates": [
+    {
+      "log_growth": -0.0391761556177322,
+      "probability_threshold": 0.6,
+      "return_threshold": 0.0,
+      "trades": 69
+    },
+    {
+      "log_growth": -0.04309409903138073,
+      "probability_threshold": 0.6,
+      "return_threshold": 0.002,
+      "trades": 62
+    },
+    {
+      "log_growth": -0.0844104826333054,
+      "probability_threshold": 0.5,
+      "return_threshold": 0.002,
+      "trades": 153
+    },
+    {
+      "log_growth": -0.09203159038100871,
+      "probability_threshold": 0.5,
+      "return_threshold": 0.0,
+      "trades": 240
+    }
+  ]
+}

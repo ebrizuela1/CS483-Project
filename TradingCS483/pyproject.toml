@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tradingcs483"
+version = "0.1.0"
+description = "Spark market-data engineering and reproducible stock-signal research"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "PyYAML>=6,<7", "requests>=2.32,<3", "numpy>=1.26,<3",
+  "beautifulsoup4>=4.12,<5", "pandas>=2.2,<3", "exchange-calendars>=4.5,<5"
+]
+
+[project.optional-dependencies]
+local = ["pyspark==4.0.1", "yfinance==1.8.0"]
+dev = ["pytest>=8,<10"]
+notebook = ["jupyterlab>=4,<5"]
+
+[project.scripts]
+tradingcs483 = "tradingcs483.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["spark: integration test that starts a local Spark JVM"]

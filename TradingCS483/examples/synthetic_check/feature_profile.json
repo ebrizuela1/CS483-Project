@@ -1,0 +1,25 @@
+{
+  "elapsed_seconds": 2.271628137001244,
+  "feature_columns": [
+    "ret_1",
+    "ret_5",
+    "ret_20",
+    "ret_60",
+    "sma_gap_5",
+    "sma_gap_20",
+    "sma_gap_60",
+    "volatility_20",
+    "volume_ratio_20",
+    "range_ratio",
+    "day_return",
+    "rsi_14",
+    "log_trend_20",
+    "trend_fit_r2_20",
+    "benchmark_ret_1",
+    "benchmark_ret_20",
+    "benchmark_volatility_20"
+  ],
+  "feature_ready_rows": 3594,
+  "ready_rows_without_next_session_outcome": 3,
+  "rows": 3774
+}

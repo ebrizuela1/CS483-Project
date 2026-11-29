@@ -1,0 +1,19 @@
+# START SMALL. Account/API permissions and data completeness must be verified first.
+# Expand symbols or use symbols_file: universe.txt (relative to this config folder).
+name: alpaca_minutes
+root: data/intraday
+provider: alpaca
+feed: iex
+interval: 1Min
+symbols: [AAPL, MSFT, AMZN, GOOGL, JPM, XOM, JNJ, WMT, CAT, SPY]
+start: '2020-01-01'
+end: '2026-01-01'
+train_end: '2023-01-01'
+validation_end: '2024-01-01'
+calibration_end: '2025-01-01'
+benchmark: SPY
+spark_master: 'local[4]'
+shuffle_partitions: 32
+min_minute_coverage: 0.50
+strict_outcomes: true
+cost_bps_per_side: 10

@@ -1,0 +1,46 @@
+{
+  "as_of_session": "2024-12-31",
+  "notice": "Historical/as-of research signals. Never interpret an old data cutoff as a live signal.",
+  "run_id": "verified_synthetic",
+  "signals": [
+    {
+      "as_of_only": true,
+      "data_kind": "synthetic",
+      "date": "2024-12-31",
+      "exit_rule": "Close at the end of the entry session; no overnight position.",
+      "next_date": "2025-01-02",
+      "p_up": 0.5414767134866585,
+      "prediction": -0.0006120386975313186,
+      "return_lower": -0.01639297534877275,
+      "return_upper": 0.015168897953710113,
+      "signal": "STAY_CASH",
+      "symbol": "AAA"
+    },
+    {
+      "as_of_only": true,
+      "data_kind": "synthetic",
+      "date": "2024-12-31",
+      "exit_rule": "Close at the end of the entry session; no overnight position.",
+      "next_date": "2025-01-02",
+      "p_up": 0.4213905165243832,
+      "prediction": -0.000426457032198135,
+      "return_lower": -0.016207393683439566,
+      "return_upper": 0.015354479619043297,
+      "signal": "STAY_CASH",
+      "symbol": "BBB"
+    },
+    {
+      "as_of_only": true,
+      "data_kind": "synthetic",
+      "date": "2024-12-31",
+      "exit_rule": "Close at the end of the entry session; no overnight position.",
+      "next_date": "2025-01-02",
+      "p_up": 0.5036714990725945,
+      "prediction": -0.0011914353190875821,
+      "return_lower": -0.01697237197032901,
+      "return_upper": 0.014589501332153849,
+      "signal": "STAY_CASH",
+      "symbol": "CCC"
+    }
+  ]
+}
