@@ -1,7 +1,7 @@
 # Databricks notebook source
-from config import DB, VOLUME, get_spark
+DB = "workspace.profitable"
+VOLUME = "raw"
 
-spark = get_spark()
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {DB}")
 spark.sql(f"CREATE VOLUME IF NOT EXISTS {DB}.{VOLUME}")
 
