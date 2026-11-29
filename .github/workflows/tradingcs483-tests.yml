@@ -1,8 +1,16 @@
-name: Check implementation
-on: [push, pull_request]
+name: TradingCS483 tests
+# GitHub only reads workflows from the repo root, so this lives here and runs inside TradingCS483/
+on:
+  push:
+    paths: ["TradingCS483/**", ".github/workflows/tradingcs483-tests.yml"]
+  pull_request:
+    paths: ["TradingCS483/**", ".github/workflows/tradingcs483-tests.yml"]
 jobs:
   tests:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: TradingCS483
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

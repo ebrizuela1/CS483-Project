@@ -28,9 +28,11 @@ dbutils.library.restartPython()
 from pathlib import Path
 import sys
 
-# Replace these two values with your actual names/paths.
+# Replace CATALOG with your catalog. The code path is found from this notebook's folder
+# (TradingCS483/notebooks), so it works from any team member's Git folder or bundle sync.
 CATALOG = "dataset" # catalog name
-repo = Path("/Workspace/Users/kle539@uic.edu/TradingCS483")
+repo = next((p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "tradingcs483").exists()), None)
+assert repo is not None, "run this notebook from TradingCS483/notebooks so the package can be found"
 
 root = (
     f"/Volumes/{CATALOG}/source_data/"
