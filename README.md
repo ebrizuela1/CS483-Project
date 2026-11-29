@@ -11,11 +11,11 @@ Team: **Profitable**
 
 ## Problem and Goal
 
-We want to build a model that predicts stock prices for trading. The goal is a model that exceeds standard benchmark measures such as Sharpe ratio or percentage return.
+Predict the next session open to close return of each stock from information available at the previous close, then turn the forecast into a long or cash signal and test it after transaction costs. Universe is CAT, XOM, and WMT with SPY as market context, January 2019 to November 2023. Price claims are easy to overfit, so the design uses chronological splits, an untouched test period, and baselines that a useful model must beat.
 
 ### Research Question
 
-Can a model predict stock prices or signals that produce positive returns from publicly available data?
+Do SEC financial reports and FNSPID news headlines improve forecasts of next session open to close returns beyond daily and intraday market data, and does a cost aware trading policy built on them beat cash, equal weight, and momentum strategies?
 
 ## Data Plan
 
@@ -48,16 +48,6 @@ Data comes from public datasets or is scraped from relevant websites.
 - `pyspark.ml` random forest regression, three variants (market, + reports, + news), tree settings chosen by validation RMSE
 - Evaluation: MAE, RMSE, direction accuracy vs always up, interval coverage, backtest after 5 bps per side vs cash, equal weight, 5 day momentum
 
-### Goals
-
-- Design a model that produces stock signals and measure its performance by Sharpe ratio
-- Design a dashboard or terminal that visualizes sentiment, signals, and performance
-
-### Expected Results
-
-- Public data will give a small edge that is canceled out by trading costs
-- Adding text sentiment to price data will be key to beating a price only model
-
 ## Schedule
 
 | Week              | Milestone                                                                  |
@@ -76,6 +66,10 @@ Data comes from public datasets or is scraped from relevant websites.
 - **Check in.** Once a week
 - **Code.** Work on branches and merge to `main` through pull requests
 
+## Project requirements
+
+Each formal requirement and where it lives: [docs/requirements_checklist.md](docs/requirements_checklist.md).
+
 ## Repository layout
 
 | Path | Contents |
@@ -86,7 +80,9 @@ Data comes from public datasets or is scraped from relevant websites.
 | `src/tradingcs483/` | pipeline package: providers, lake (bronze/silver), features, model, backtest, report, CLI |
 | `configs/` | pipeline run configurations (`demo`, `pilot`, `intraday`, walk-forward folds) |
 | `tests/` | pytest suite (CI: `.github/workflows/tests.yml`) |
-| `docs/` | data selection (RQ 1.1), environment checkpoint, methodology, news/reports, validation status, Databricks setup |
+| `docs/` | data selection, environment checkpoint, methodology, news/reports, validation status, Databricks setup, run steps |
+| `docs/project/`, `Proj-Requirements.pdf` | course proposal and requirements |
+| `databricks.yml` | Databricks bundle config for the VS Code extension |
 | `examples/synthetic_check/` | outputs of an end-to-end synthetic run |
 | `Dockerfile`, `compose.yaml`, `.env.example` | local Jupyter + Spark container |
 | `pyproject.toml` / `uv.lock` | project + Databricks extension env (`uv sync`) |
