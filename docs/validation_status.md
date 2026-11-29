@@ -1,5 +1,3 @@
-> **November 15 update:** News summaries and SEC filing-text collection and time-aware text features are now implemented. See [news/report extension](news_reports.md). This update supersedes earlier statements that text is future work. Historical coverage and live text collection remain unverified.
-
 # Validation status
 
 Prepared November 14, 2026 (America/Chicago). Raw machine-readable reports use UTC timestamps.

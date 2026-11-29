@@ -84,8 +84,6 @@ Data comes from public datasets or is scraped from relevant websites.
 
 ## Pipeline (`tradingcs483`)
 
-> **November 15 update:** News summaries and SEC filing-text collection and time-aware text features are now implemented. See [news/report extension](docs/news_reports.md). This update supersedes earlier statements that text is future work. Historical coverage and live text collection remain unverified.
-
 This repository implements the checkpoint's data discovery and Spark environment requirements,
 then extends them into a research pipeline that estimates stock returns and produces **BUY_NEXT_OPEN**
 or **STAY_CASH** signals. It does not submit orders.

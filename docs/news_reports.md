@@ -1,4 +1,4 @@
-# News and reports extension — November 15, 2026
+# News and reports extension
 
 The project now implements Yahoo news/press-release title and summary collection, plus SEC 10-K,
 10-Q and 8-K primary-document HTML download and text extraction. SEC collection uses the recent
@@ -33,32 +33,3 @@ some eligible text in every chronological partition, but that check alone does n
 complete coverage. Recent Yahoo news cannot fill the original 2018–2025 experiment. Collect a
 prospective archive and align all four date partitions with it, or implement and audit a licensed
 historical source with original-version availability evidence. Do not backdate retrieved snapshots.
-
-## Checkpoint update
-
-Project Goal: compare prices-only predictions against prices plus news/report features using identical
-symbols, dates, transaction costs and temporal splits. Predictive improvement remains unproven.
-
-Data Sources: Yahoo Finance through yfinance for recent news summaries and press releases; SEC EDGAR
-submissions and primary filing HTML for report text. References:
-https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.html
-https://www.sec.gov/search-filings/edgar-application-programming-interfaces
-https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
-
-Volume: measure document counts, total text bytes and stored bytes after collection; no real-text
-volume has been verified in this update. The market-data scale estimates remain planning estimates.
-Velocity: run these batch commands again to accumulate snapshots; no recurring job is configured.
-Variety: structured prices, semi-structured news JSON, and unstructured filing text are now supported.
-Veracity: preserve timestamps, provenance and content hashes; record partial failures and revisions.
-Value: evaluate whether text improves held-out return errors and net trading performance.
-Preparation: HTML-to-text extraction, deduplication, timestamp-aware seven-day aggregation, and
-Spark joins. SEC text includes tables and boilerplate; section extraction is future work.
-Limitations: current-source coverage, publisher rights, API access, revised text, and simplistic tone.
-SEC fair-access pacing is single-process; coordinate the team's aggregate request rate.
-
-## Validation scope
-
-The prior 17-test and synthetic-run evidence applies to the earlier prices-only version. This update
-was syntax checked and its pure text scoring/deduplication logic was checked locally. New live news,
-SEC requests, the updated yfinance dependency, and Spark text joins have not been executed here.
-Re-run the full test suite and a text-eligible experiment in the selected shared environment.

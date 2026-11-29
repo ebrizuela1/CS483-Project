@@ -29,3 +29,4 @@ derby.log
 *.zip
 # small checked-in example outputs are allowed
 !examples/**/*.csv
+todo.md
