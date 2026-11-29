@@ -1,0 +1,2411 @@
+{
+  "mode": "synthetic",
+  "universe": [
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "GOOGL",
+    "JPM",
+    "XOM",
+    "JNJ",
+    "WMT",
+    "CAT",
+    "SPY"
+  ],
+  "splits": {
+    "train": "<= 2018",
+    "validation": "2019-2020",
+    "test": "2021-2023"
+  },
+  "eda_start": "2010-01-01",
+  "schema": {
+    "prices_raw": {
+      "columns": 8,
+      "missing_columns": [],
+      "unexpected_columns": [],
+      "dtypes": {
+        "date": "string",
+        "volume": "string",
+        "open": "string",
+        "high": "string",
+        "low": "string",
+        "close": "string",
+        "adj_close": "string",
+        "ticker": "string"
+      }
+    },
+    "news_raw": {
+      "columns": 12,
+      "missing_columns": [],
+      "unexpected_columns": [
+        "lexrank_summary",
+        "luhn_summary",
+        "textrank_summary"
+      ],
+      "dtypes": {
+        "date": "string",
+        "article_title": "string",
+        "stock_symbol": "string",
+        "url": "string",
+        "publisher": "string",
+        "author": "string",
+        "article": "string",
+        "lsa_summary": "string",
+        "luhn_summary": "string",
+        "textrank_summary": "string",
+        "lexrank_summary": "string",
+        "source": "string"
+      }
+    }
+  },
+  "integrity": {
+    "prices_raw_all_tickers": [
+      {
+        "group": "all",
+        "rows": 40153,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 5e-05,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 2.5e-05,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      }
+    ],
+    "prices_raw_universe_by_ticker": [
+      {
+        "group": "AAPL",
+        "rows": 3652,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.000548,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "MSFT",
+        "rows": 3651,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.000274,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "AMZN",
+        "rows": 3650,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "GOOGL",
+        "rows": 3650,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "XOM",
+        "rows": 3650,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "JPM",
+        "rows": 3650,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "WMT",
+        "rows": 3650,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "JNJ",
+        "rows": 3650,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "CAT",
+        "rows": 3650,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      },
+      {
+        "group": "SPY",
+        "rows": 3650,
+        "null_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0,
+          "ticker": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0,
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 0.0,
+          "adj_close": 0.0,
+          "volume": 0.0
+        }
+      }
+    ],
+    "news_raw_by_source": [
+      {
+        "group": "nasdaq",
+        "rows": 5115,
+        "null_rate": {
+          "date": 0.0,
+          "article_title": 0.0,
+          "stock_symbol": 0.0,
+          "url": 0.0,
+          "publisher": 0.0,
+          "author": 1.0,
+          "article": 0.0,
+          "lsa_summary": 0.0,
+          "source": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.0
+        }
+      },
+      {
+        "group": "external",
+        "rows": 7785,
+        "null_rate": {
+          "date": 0.0,
+          "article_title": 0.000128,
+          "stock_symbol": 0.038536,
+          "url": 0.0,
+          "publisher": 0.0,
+          "author": 1.0,
+          "article": 0.0,
+          "lsa_summary": 0.038536,
+          "source": 0.0
+        },
+        "bad_parse_rate": {
+          "date": 0.000128
+        }
+      }
+    ],
+    "news_raw_untagged_rows": 0
+  },
+  "duplicates": {
+    "prices_raw": {
+      "duplicate_ticker_date_keys": 3,
+      "extra_rows_on_duplicate_keys": 3,
+      "exact_duplicate_extra_rows": 3
+    },
+    "news_raw_tagged": {
+      "rows": 12900,
+      "distinct_content_hashes": 12001,
+      "duplicate_hash_extra_rows": 899,
+      "hashes_in_both_sources": 600,
+      "distinct_urls": 12300,
+      "duplicate_url_extra_rows": 600
+    }
+  },
+  "coverage": [
+    {
+      "ticker": "AAPL",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 1,
+      "suspect_returns": 0,
+      "null_volume": 2,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "AMZN",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 0,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "CAT",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 0,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "GOOGL",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 0,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "JNJ",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 0,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "JPM",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 0,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "MSFT",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 1,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "SPY",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 0,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "WMT",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 0,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    },
+    {
+      "ticker": "XOM",
+      "rows": 3650,
+      "first": "2010-01-04",
+      "last": "2023-12-29",
+      "bad_bars": 0,
+      "suspect_returns": 0,
+      "null_volume": 0,
+      "missing_sessions": 0
+    }
+  ],
+  "split_rows": {
+    "validation": 5230,
+    "test": 7810,
+    "train": 23460
+  },
+  "stats_train": [
+    {
+      "feature": "ret_1d",
+      "count": 23448,
+      "mean": 0.00042464536990128974,
+      "std": 0.015813627023106597,
+      "min": -0.20062937209087073,
+      "max": 0.3056816667731366,
+      "skewness": 0.25513707043176304,
+      "kurtosis": 14.534424817275454,
+      "q1": -0.007792960669231075,
+      "median": 0.0004726522529101551,
+      "q3": 0.00847208943497324
+    },
+    {
+      "feature": "ret_5d",
+      "count": 23408,
+      "mean": 0.0021309864914769586,
+      "std": 0.03532738349469412,
+      "min": -0.22121766427844602,
+      "max": 0.2647347527309565,
+      "skewness": 0.156597967065487,
+      "kurtosis": 2.0994329521571187,
+      "q1": -0.019759978552616908,
+      "median": 0.0015222437575888037,
+      "q3": 0.023379994996752806
+    },
+    {
+      "feature": "ret_20d",
+      "count": 23258,
+      "mean": 0.008640244518544076,
+      "std": 0.07111324750361178,
+      "min": -0.25264606798805156,
+      "max": 0.3516519182816662,
+      "skewness": 0.1890942726770779,
+      "kurtosis": 0.4706965255926847,
+      "q1": -0.03967252000546739,
+      "median": 0.007159616405202129,
+      "q3": 0.05425511588828069
+    },
+    {
+      "feature": "oc_ret",
+      "count": 23458,
+      "mean": 8.151460727172445e-05,
+      "std": 0.006003002124397031,
+      "min": -0.023516087256358342,
+      "max": 0.024810304659506954,
+      "skewness": -0.013594732141458331,
+      "kurtosis": 0.023733647838075633,
+      "q1": -0.003933844497198802,
+      "median": 5.740479187910097e-05,
+      "q3": 0.004179075131535148
+    },
+    {
+      "feature": "next_oc_ret",
+      "count": 23458,
+      "mean": 8.220334539089607e-05,
+      "std": 0.0060029668840658286,
+      "min": -0.023516087256358342,
+      "max": 0.024810304659506954,
+      "skewness": -0.013564449283258445,
+      "kurtosis": 0.023333692806319917,
+      "q1": -0.0039364848593057555,
+      "median": 5.758818943579769e-05,
+      "q3": 0.004181327687658776
+    },
+    {
+      "feature": "intraday_range",
+      "count": 23458,
+      "mean": 0.01435351877845014,
+      "std": 0.006303984396497219,
+      "min": 0.00030376485242211324,
+      "max": 0.04475507819811914,
+      "skewness": 0.5806405028254135,
+      "kurtosis": 0.28971015011767465,
+      "q1": 0.009732165149879629,
+      "median": 0.013716243709621132,
+      "q3": 0.01827213692607209
+    },
+    {
+      "feature": "rel_volume_20",
+      "count": 23448,
+      "mean": 1.0121961055912367,
+      "std": 0.5528703933098975,
+      "min": 0.17861084957192305,
+      "max": 16.281289235694036,
+      "skewness": 9.083548139511112,
+      "kurtosis": 157.63518625654115,
+      "q1": 0.7269978445234121,
+      "median": 0.9289399457981916,
+      "q3": 1.1913647800157963
+    },
+    {
+      "feature": "ma_gap_20",
+      "count": 23459,
+      "mean": 0.00323199102180915,
+      "std": 0.03915710350397649,
+      "min": -0.18485119187448695,
+      "max": 0.27457992522996477,
+      "skewness": 0.08749638569973957,
+      "kurtosis": 0.9276715485783624,
+      "q1": -0.022545363978622057,
+      "median": 0.0029097101147101956,
+      "q3": 0.02771753240792929
+    },
+    {
+      "feature": "vol_20",
+      "count": 23440,
+      "mean": 0.015070231129128944,
+      "std": 0.004820260083736481,
+      "min": 0.0013092835571118938,
+      "max": 0.07152955251813073,
+      "skewness": 2.7582228312720978,
+      "kurtosis": 19.08854975740145,
+      "q1": 0.012039285937299134,
+      "median": 0.014276294488619843,
+      "q3": 0.016926084630713184
+    }
+  ],
+  "stats_by_split": [
+    {
+      "split": "validation",
+      "feature": "next_oc_ret",
+      "count": 5230,
+      "mean": -9.525667906122987e-05,
+      "std": 0.0060706538554314024,
+      "min": -0.023290738150516743,
+      "max": 0.026158220829916923,
+      "skewness": -0.022451799985738673,
+      "kurtosis": 0.07730333412585333,
+      "q1": -0.004151849766782845,
+      "median": -0.00010910745069603323,
+      "q3": 0.004013623190830096
+    },
+    {
+      "split": "validation",
+      "feature": "rel_volume_20",
+      "count": 5230,
+      "mean": 1.0180064706325793,
+      "std": 0.7402769350437247,
+      "min": 0.21001610325875464,
+      "max": 22.72871435823049,
+      "skewness": 14.146523084228779,
+      "kurtosis": 304.9920136207775,
+      "q1": 0.7150777862035973,
+      "median": 0.9279770454794447,
+      "q3": 1.174510423384202
+    },
+    {
+      "split": "validation",
+      "feature": "intraday_range",
+      "count": 5230,
+      "mean": 0.014484289789199462,
+      "std": 0.006277791640246574,
+      "min": 0.0012731798895117433,
+      "max": 0.04622538528317133,
+      "skewness": 0.6562857852851728,
+      "kurtosis": 0.595964114348162,
+      "q1": 0.009921800559771592,
+      "median": 0.013788276303521134,
+      "q3": 0.018374206319326028
+    },
+    {
+      "split": "test",
+      "feature": "next_oc_ret",
+      "count": 7799,
+      "mean": 3.061225438484983e-05,
+      "std": 0.006067942944810701,
+      "min": -0.020449071858500756,
+      "max": 0.024138521339535535,
+      "skewness": 0.06956256221507401,
+      "kurtosis": 0.02211689827400054,
+      "q1": -0.004176991648463524,
+      "median": -7.404087835860551e-05,
+      "q3": 0.00411228560112975
+    },
+    {
+      "split": "test",
+      "feature": "rel_volume_20",
+      "count": 7810,
+      "mean": 1.0152528777131553,
+      "std": 0.6122501621949693,
+      "min": 0.2030415930730322,
+      "max": 16.59846631334476,
+      "skewness": 10.929084949131429,
+      "kurtosis": 209.6394234580426,
+      "q1": 0.7236269185503527,
+      "median": 0.9325200077880291,
+      "q3": 1.1883400976711753
+    },
+    {
+      "split": "test",
+      "feature": "intraday_range",
+      "count": 7809,
+      "mean": 0.014416545040144632,
+      "std": 0.006336937704583662,
+      "min": 0.0008796378554551393,
+      "max": 0.044340849126571734,
+      "skewness": 0.6170388631038289,
+      "kurtosis": 0.36427815611516756,
+      "q1": 0.009809651159466769,
+      "median": 0.013743115483342365,
+      "q3": 0.018279629080746845
+    },
+    {
+      "split": "train",
+      "feature": "next_oc_ret",
+      "count": 23458,
+      "mean": 8.220334539089607e-05,
+      "std": 0.0060029668840658286,
+      "min": -0.023516087256358342,
+      "max": 0.024810304659506954,
+      "skewness": -0.013564449283258445,
+      "kurtosis": 0.023333692806319917,
+      "q1": -0.0039364848593057555,
+      "median": 5.758818943579769e-05,
+      "q3": 0.004181327687658776
+    },
+    {
+      "split": "train",
+      "feature": "rel_volume_20",
+      "count": 23448,
+      "mean": 1.0121961055912367,
+      "std": 0.5528703933098975,
+      "min": 0.17861084957192305,
+      "max": 16.281289235694036,
+      "skewness": 9.083548139511112,
+      "kurtosis": 157.63518625654115,
+      "q1": 0.7269978445234121,
+      "median": 0.9289399457981916,
+      "q3": 1.1913647800157963
+    },
+    {
+      "split": "train",
+      "feature": "intraday_range",
+      "count": 23458,
+      "mean": 0.01435351877845014,
+      "std": 0.006303984396497219,
+      "min": 0.00030376485242211324,
+      "max": 0.04475507819811914,
+      "skewness": 0.5806405028254135,
+      "kurtosis": 0.28971015011767465,
+      "q1": 0.009732165149879629,
+      "median": 0.013716243709621132,
+      "q3": 0.01827213692607209
+    }
+  ],
+  "stats_target_by_ticker": [
+    {
+      "ticker": "AAPL",
+      "feature": "next_oc_ret",
+      "count": 3648,
+      "mean": 4.9977775051816644e-05,
+      "std": 0.0059832541753196515,
+      "min": -0.020823499604337048,
+      "max": 0.021797112380759653,
+      "skewness": 0.04454032110971307,
+      "kurtosis": 0.02073433861077456,
+      "q1": -0.003913420367748444,
+      "median": -6.0992700749773476e-05,
+      "q3": 0.004046930150964467
+    },
+    {
+      "ticker": "AMZN",
+      "feature": "next_oc_ret",
+      "count": 3649,
+      "mean": 0.00024988761367657154,
+      "std": 0.006114203604574037,
+      "min": -0.02085709320041751,
+      "max": 0.0237575583855425,
+      "skewness": -0.009222433393492505,
+      "kurtosis": 0.09123072055494852,
+      "q1": -0.0038198891988526773,
+      "median": 0.00022886413765621505,
+      "q3": 0.004421993088138176
+    },
+    {
+      "ticker": "CAT",
+      "feature": "next_oc_ret",
+      "count": 3649,
+      "mean": -0.00011830770062290896,
+      "std": 0.0060176835300858305,
+      "min": -0.022038322936512644,
+      "max": 0.021005882541454746,
+      "skewness": -0.046707978520960834,
+      "kurtosis": 0.04679196940003072,
+      "q1": -0.0041246226954093634,
+      "median": -0.00016325189400978601,
+      "q3": 0.004056429348650914
+    },
+    {
+      "ticker": "GOOGL",
+      "feature": "next_oc_ret",
+      "count": 3649,
+      "mean": 0.0001285028560110182,
+      "std": 0.006082877971896542,
+      "min": -0.01924573927891493,
+      "max": 0.02240233023881788,
+      "skewness": -0.01114439477834401,
+      "kurtosis": 0.041261452236129426,
+      "q1": -0.0038917653974855915,
+      "median": 0.00012489354124234353,
+      "q3": 0.004178872972013359
+    },
+    {
+      "ticker": "JNJ",
+      "feature": "next_oc_ret",
+      "count": 3649,
+      "mean": 4.6705013732442207e-05,
+      "std": 0.005978910142876343,
+      "min": -0.0181166492812751,
+      "max": 0.01934037051725257,
+      "skewness": -0.0017987929281813215,
+      "kurtosis": -0.1017232904058556,
+      "q1": -0.0040497627659081825,
+      "median": 7.629080700866098e-05,
+      "q3": 0.004074217388901014
+    },
+    {
+      "ticker": "JPM",
+      "feature": "next_oc_ret",
+      "count": 3649,
+      "mean": -7.535331353774994e-05,
+      "std": 0.006058243415649267,
+      "min": -0.023089433115159208,
+      "max": 0.021103999061831802,
+      "skewness": -0.042093221032165486,
+      "kurtosis": 0.020020074487915984,
+      "q1": -0.004082869344724793,
+      "median": -9.593268081853346e-05,
+      "q3": 0.004110750703977262
+    },
+    {
+      "ticker": "MSFT",
+      "feature": "next_oc_ret",
+      "count": 3647,
+      "mean": 0.0002641569645234787,
+      "std": 0.005979018914981602,
+      "min": -0.0196899588623205,
+      "max": 0.021943572806885525,
+      "skewness": -0.015149076196880995,
+      "kurtosis": -0.03973168365293356,
+      "q1": -0.0038393607923640216,
+      "median": 0.0002923756560071489,
+      "q3": 0.004387424819387364
+    },
+    {
+      "ticker": "SPY",
+      "feature": "next_oc_ret",
+      "count": 3649,
+      "mean": -0.00014798475641340488,
+      "std": 0.006112343706987071,
+      "min": -0.023516087256358342,
+      "max": 0.021910879790242088,
+      "skewness": 0.0388654990747745,
+      "kurtosis": 0.1384568033968372,
+      "q1": -0.004146343905734651,
+      "median": -0.00026977204262390586,
+      "q3": 0.003864201904841158
+    },
+    {
+      "ticker": "WMT",
+      "feature": "next_oc_ret",
+      "count": 3649,
+      "mean": -2.2958718519210326e-05,
+      "std": 0.005982098293516722,
+      "min": -0.023290738150516743,
+      "max": 0.026158220829916923,
+      "skewness": 0.024877605794544552,
+      "kurtosis": 0.12471632961786128,
+      "q1": -0.004224600244028043,
+      "median": -2.459622982842191e-05,
+      "q3": 0.004063280247292189
+    },
+    {
+      "ticker": "XOM",
+      "feature": "next_oc_ret",
+      "count": 3649,
+      "mean": 8.288506586252968e-05,
+      "std": 0.005948760095946691,
+      "min": -0.021729932294142662,
+      "max": 0.021026314531144896,
+      "skewness": 0.0515869581809761,
+      "kurtosis": -0.057730102489216506,
+      "q1": -0.004095767484686763,
+      "median": -2.4142120983561277e-05,
+      "q3": 0.004201336209121331
+    }
+  ],
+  "value_counts": {
+    "news_by_source": {
+      "external": 7785,
+      "nasdaq": 5115
+    },
+    "news_by_year_source": [
+      {
+        "year": null,
+        "source": "external",
+        "rows": 1
+      },
+      {
+        "year": 2010,
+        "source": "external",
+        "rows": 528
+      },
+      {
+        "year": 2010,
+        "source": "nasdaq",
+        "rows": 386
+      },
+      {
+        "year": 2011,
+        "source": "external",
+        "rows": 557
+      },
+      {
+        "year": 2011,
+        "source": "nasdaq",
+        "rows": 386
+      },
+      {
+        "year": 2012,
+        "source": "external",
+        "rows": 530
+      },
+      {
+        "year": 2012,
+        "source": "nasdaq",
+        "rows": 349
+      },
+      {
+        "year": 2013,
+        "source": "external",
+        "rows": 544
+      },
+      {
+        "year": 2013,
+        "source": "nasdaq",
+        "rows": 321
+      },
+      {
+        "year": 2014,
+        "source": "external",
+        "rows": 553
+      },
+      {
+        "year": 2014,
+        "source": "nasdaq",
+        "rows": 379
+      },
+      {
+        "year": 2015,
+        "source": "external",
+        "rows": 805
+      },
+      {
+        "year": 2015,
+        "source": "nasdaq",
+        "rows": 374
+      },
+      {
+        "year": 2016,
+        "source": "external",
+        "rows": 552
+      },
+      {
+        "year": 2016,
+        "source": "nasdaq",
+        "rows": 361
+      },
+      {
+        "year": 2017,
+        "source": "external",
+        "rows": 548
+      },
+      {
+        "year": 2017,
+        "source": "nasdaq",
+        "rows": 399
+      },
+      {
+        "year": 2018,
+        "source": "external",
+        "rows": 543
+      },
+      {
+        "year": 2018,
+        "source": "nasdaq",
+        "rows": 335
+      },
+      {
+        "year": 2019,
+        "source": "external",
+        "rows": 517
+      },
+      {
+        "year": 2019,
+        "source": "nasdaq",
+        "rows": 367
+      },
+      {
+        "year": 2020,
+        "source": "external",
+        "rows": 525
+      },
+      {
+        "year": 2020,
+        "source": "nasdaq",
+        "rows": 383
+      },
+      {
+        "year": 2021,
+        "source": "external",
+        "rows": 525
+      },
+      {
+        "year": 2021,
+        "source": "nasdaq",
+        "rows": 374
+      },
+      {
+        "year": 2022,
+        "source": "external",
+        "rows": 489
+      },
+      {
+        "year": 2022,
+        "source": "nasdaq",
+        "rows": 340
+      },
+      {
+        "year": 2023,
+        "source": "external",
+        "rows": 568
+      },
+      {
+        "year": 2023,
+        "source": "nasdaq",
+        "rows": 361
+      }
+    ],
+    "top_publishers": {
+      "Synthetic Wire": 12600,
+      "Wire": 300
+    },
+    "universe_news_by_ticker": {
+      "AAPL": 1437,
+      "AMZN": 1334,
+      "CAT": 1382,
+      "GOOGL": 1419,
+      "JNJ": 1442,
+      "JPM": 1355,
+      "MSFT": 1390,
+      "WMT": 1395,
+      "XOM": 1446
+    }
+  },
+  "outlier_bounds_train": {
+    "ret_1d": {
+      "mean": 0.00042464536990128974,
+      "std": 0.015813627023106597,
+      "q1": -0.007792960669231075,
+      "q3": 0.00847208943497324,
+      "iqr": 0.016265050104204315,
+      "iqr_lo": -0.03219053582553755,
+      "iqr_hi": 0.03286966459127971,
+      "p01": -0.04154852447453905,
+      "p99": 0.042305833352255684
+    },
+    "oc_ret": {
+      "mean": 8.151460727172445e-05,
+      "std": 0.006003002124397031,
+      "q1": -0.003933844497198802,
+      "q3": 0.004179075131535148,
+      "iqr": 0.00811291962873395,
+      "iqr_lo": -0.016103223940299727,
+      "iqr_hi": 0.016348454574636073,
+      "p01": -0.014016550349403856,
+      "p99": 0.014029475608362985
+    },
+    "next_oc_ret": {
+      "mean": 8.220334539089607e-05,
+      "std": 0.0060029668840658286,
+      "q1": -0.0039364848593057555,
+      "q3": 0.004181327687658776,
+      "iqr": 0.008117812546964531,
+      "iqr_lo": -0.016113203679752552,
+      "iqr_hi": 0.016358046508105573,
+      "p01": -0.014016550349403856,
+      "p99": 0.014029475608362985
+    },
+    "rel_volume_20": {
+      "mean": 1.0121961055912367,
+      "std": 0.5528703933098975,
+      "q1": 0.7269978445234121,
+      "q3": 1.1913647800157963,
+      "iqr": 0.46436693549238417,
+      "iqr_lo": 0.030447441284835786,
+      "iqr_hi": 1.8879151832543726,
+      "p01": 0.3922109790825036,
+      "p99": 2.2939211945533797
+    },
+    "intraday_range": {
+      "mean": 0.01435351877845014,
+      "std": 0.006303984396497219,
+      "q1": 0.009732165149879629,
+      "q3": 0.01827213692607209,
+      "iqr": 0.00853997177619246,
+      "iqr_lo": -0.0030777925144090616,
+      "iqr_hi": 0.03108209459036078,
+      "p01": 0.00295908009719557,
+      "p99": 0.031451375047153465
+    }
+  },
+  "outliers_by_split": [
+    {
+      "split": "test",
+      "feature": "ret_1d",
+      "non_null": 7808,
+      "iqr_outliers": 363,
+      "z_outliers": 116,
+      "both": 116,
+      "iqr_rate": 0.04649077868852459,
+      "z_rate": 0.01485655737704918
+    },
+    {
+      "split": "test",
+      "feature": "oc_ret",
+      "non_null": 7809,
+      "iqr_outliers": 69,
+      "z_outliers": 22,
+      "both": 22,
+      "iqr_rate": 0.008835958509412217,
+      "z_rate": 0.0028172621334357794
+    },
+    {
+      "split": "test",
+      "feature": "next_oc_ret",
+      "non_null": 7799,
+      "iqr_outliers": 69,
+      "z_outliers": 22,
+      "both": 22,
+      "iqr_rate": 0.00884728811386075,
+      "z_rate": 0.0028208744710860366
+    },
+    {
+      "split": "test",
+      "feature": "rel_volume_20",
+      "non_null": 7810,
+      "iqr_outliers": 220,
+      "z_outliers": 45,
+      "both": 45,
+      "iqr_rate": 0.028169014084507043,
+      "z_rate": 0.005761843790012804
+    },
+    {
+      "split": "test",
+      "feature": "intraday_range",
+      "non_null": 7809,
+      "iqr_outliers": 97,
+      "z_outliers": 50,
+      "both": 50,
+      "iqr_rate": 0.012421564861057754,
+      "z_rate": 0.006402868485081316
+    },
+    {
+      "split": "train",
+      "feature": "ret_1d",
+      "non_null": 23448,
+      "iqr_outliers": 1004,
+      "z_outliers": 311,
+      "both": 311,
+      "iqr_rate": 0.04281815080177414,
+      "z_rate": 0.013263391334015695
+    },
+    {
+      "split": "train",
+      "feature": "oc_ret",
+      "non_null": 23458,
+      "iqr_outliers": 167,
+      "z_outliers": 69,
+      "both": 69,
+      "iqr_rate": 0.007119106488191662,
+      "z_rate": 0.002941427231648052
+    },
+    {
+      "split": "train",
+      "feature": "next_oc_ret",
+      "non_null": 23458,
+      "iqr_outliers": 166,
+      "z_outliers": 69,
+      "both": 69,
+      "iqr_rate": 0.00707647710802285,
+      "z_rate": 0.002941427231648052
+    },
+    {
+      "split": "train",
+      "feature": "rel_volume_20",
+      "non_null": 23448,
+      "iqr_outliers": 658,
+      "z_outliers": 129,
+      "both": 129,
+      "iqr_rate": 0.028062094848174686,
+      "z_rate": 0.005501535312180143
+    },
+    {
+      "split": "train",
+      "feature": "intraday_range",
+      "non_null": 23458,
+      "iqr_outliers": 275,
+      "z_outliers": 136,
+      "both": 136,
+      "iqr_rate": 0.011723079546423395,
+      "z_rate": 0.005797595702958479
+    },
+    {
+      "split": "validation",
+      "feature": "ret_1d",
+      "non_null": 5230,
+      "iqr_outliers": 210,
+      "z_outliers": 78,
+      "both": 78,
+      "iqr_rate": 0.040152963671128104,
+      "z_rate": 0.01491395793499044
+    },
+    {
+      "split": "validation",
+      "feature": "oc_ret",
+      "non_null": 5230,
+      "iqr_outliers": 45,
+      "z_outliers": 17,
+      "both": 17,
+      "iqr_rate": 0.008604206500956023,
+      "z_rate": 0.003250478011472275
+    },
+    {
+      "split": "validation",
+      "feature": "next_oc_ret",
+      "non_null": 5230,
+      "iqr_outliers": 45,
+      "z_outliers": 17,
+      "both": 17,
+      "iqr_rate": 0.008604206500956023,
+      "z_rate": 0.003250478011472275
+    },
+    {
+      "split": "validation",
+      "feature": "rel_volume_20",
+      "non_null": 5230,
+      "iqr_outliers": 137,
+      "z_outliers": 31,
+      "both": 31,
+      "iqr_rate": 0.026195028680688338,
+      "z_rate": 0.005927342256214149
+    },
+    {
+      "split": "validation",
+      "feature": "intraday_range",
+      "non_null": 5230,
+      "iqr_outliers": 73,
+      "z_outliers": 34,
+      "both": 34,
+      "iqr_rate": 0.01395793499043977,
+      "z_rate": 0.00650095602294455
+    }
+  ],
+  "outliers_by_ticker": [
+    {
+      "ticker": "AAPL",
+      "feature": "ret_1d",
+      "non_null": 3647,
+      "iqr_outliers": 172,
+      "z_outliers": 56,
+      "both": 56,
+      "iqr_rate": 0.047162051000822595,
+      "z_rate": 0.015355086372360844
+    },
+    {
+      "ticker": "AAPL",
+      "feature": "oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 32,
+      "z_outliers": 10,
+      "both": 10,
+      "iqr_rate": 0.008769525897506167,
+      "z_rate": 0.0027404768429706767
+    },
+    {
+      "ticker": "AAPL",
+      "feature": "next_oc_ret",
+      "non_null": 3648,
+      "iqr_outliers": 32,
+      "z_outliers": 10,
+      "both": 10,
+      "iqr_rate": 0.008771929824561403,
+      "z_rate": 0.0027412280701754384
+    },
+    {
+      "ticker": "AAPL",
+      "feature": "rel_volume_20",
+      "non_null": 3647,
+      "iqr_outliers": 93,
+      "z_outliers": 21,
+      "both": 21,
+      "iqr_rate": 0.0255004112969564,
+      "z_rate": 0.005758157389635317
+    },
+    {
+      "ticker": "AAPL",
+      "feature": "intraday_range",
+      "non_null": 3649,
+      "iqr_outliers": 42,
+      "z_outliers": 22,
+      "both": 22,
+      "iqr_rate": 0.011510002740476843,
+      "z_rate": 0.006029049054535489
+    },
+    {
+      "ticker": "AMZN",
+      "feature": "ret_1d",
+      "non_null": 3649,
+      "iqr_outliers": 148,
+      "z_outliers": 55,
+      "both": 55,
+      "iqr_rate": 0.040559057275966016,
+      "z_rate": 0.015072622636338722
+    },
+    {
+      "ticker": "AMZN",
+      "feature": "oc_ret",
+      "non_null": 3650,
+      "iqr_outliers": 34,
+      "z_outliers": 17,
+      "both": 17,
+      "iqr_rate": 0.009315068493150684,
+      "z_rate": 0.004657534246575342
+    },
+    {
+      "ticker": "AMZN",
+      "feature": "next_oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 34,
+      "z_outliers": 17,
+      "both": 17,
+      "iqr_rate": 0.009317621266100301,
+      "z_rate": 0.004658810633050151
+    },
+    {
+      "ticker": "AMZN",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 102,
+      "z_outliers": 21,
+      "both": 21,
+      "iqr_rate": 0.027952863798300906,
+      "z_rate": 0.0057550013702384216
+    },
+    {
+      "ticker": "AMZN",
+      "feature": "intraday_range",
+      "non_null": 3650,
+      "iqr_outliers": 49,
+      "z_outliers": 24,
+      "both": 24,
+      "iqr_rate": 0.013424657534246575,
+      "z_rate": 0.006575342465753425
+    },
+    {
+      "ticker": "CAT",
+      "feature": "ret_1d",
+      "non_null": 3649,
+      "iqr_outliers": 154,
+      "z_outliers": 48,
+      "both": 48,
+      "iqr_rate": 0.04220334338174842,
+      "z_rate": 0.013154288846259249
+    },
+    {
+      "ticker": "CAT",
+      "feature": "oc_ret",
+      "non_null": 3650,
+      "iqr_outliers": 26,
+      "z_outliers": 12,
+      "both": 12,
+      "iqr_rate": 0.007123287671232876,
+      "z_rate": 0.0032876712328767125
+    },
+    {
+      "ticker": "CAT",
+      "feature": "next_oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 26,
+      "z_outliers": 12,
+      "both": 12,
+      "iqr_rate": 0.00712523979172376,
+      "z_rate": 0.003288572211564812
+    },
+    {
+      "ticker": "CAT",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 111,
+      "z_outliers": 21,
+      "both": 21,
+      "iqr_rate": 0.030419292956974514,
+      "z_rate": 0.0057550013702384216
+    },
+    {
+      "ticker": "CAT",
+      "feature": "intraday_range",
+      "non_null": 3650,
+      "iqr_outliers": 43,
+      "z_outliers": 23,
+      "both": 23,
+      "iqr_rate": 0.011780821917808219,
+      "z_rate": 0.006301369863013699
+    },
+    {
+      "ticker": "GOOGL",
+      "feature": "ret_1d",
+      "non_null": 3649,
+      "iqr_outliers": 162,
+      "z_outliers": 48,
+      "both": 48,
+      "iqr_rate": 0.04439572485612497,
+      "z_rate": 0.013154288846259249
+    },
+    {
+      "ticker": "GOOGL",
+      "feature": "oc_ret",
+      "non_null": 3650,
+      "iqr_outliers": 29,
+      "z_outliers": 11,
+      "both": 11,
+      "iqr_rate": 0.007945205479452055,
+      "z_rate": 0.0030136986301369864
+    },
+    {
+      "ticker": "GOOGL",
+      "feature": "next_oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 29,
+      "z_outliers": 11,
+      "both": 11,
+      "iqr_rate": 0.007947382844614962,
+      "z_rate": 0.0030145245272677444
+    },
+    {
+      "ticker": "GOOGL",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 107,
+      "z_outliers": 22,
+      "both": 22,
+      "iqr_rate": 0.02932310221978624,
+      "z_rate": 0.006029049054535489
+    },
+    {
+      "ticker": "GOOGL",
+      "feature": "intraday_range",
+      "non_null": 3650,
+      "iqr_outliers": 58,
+      "z_outliers": 28,
+      "both": 28,
+      "iqr_rate": 0.01589041095890411,
+      "z_rate": 0.007671232876712329
+    },
+    {
+      "ticker": "JNJ",
+      "feature": "ret_1d",
+      "non_null": 3649,
+      "iqr_outliers": 160,
+      "z_outliers": 51,
+      "both": 51,
+      "iqr_rate": 0.04384762948753083,
+      "z_rate": 0.013976431899150453
+    },
+    {
+      "ticker": "JNJ",
+      "feature": "oc_ret",
+      "non_null": 3650,
+      "iqr_outliers": 21,
+      "z_outliers": 4,
+      "both": 4,
+      "iqr_rate": 0.005753424657534247,
+      "z_rate": 0.001095890410958904
+    },
+    {
+      "ticker": "JNJ",
+      "feature": "next_oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 21,
+      "z_outliers": 4,
+      "both": 4,
+      "iqr_rate": 0.0057550013702384216,
+      "z_rate": 0.0010961907371882709
+    },
+    {
+      "ticker": "JNJ",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 99,
+      "z_outliers": 23,
+      "both": 23,
+      "iqr_rate": 0.0271307207454097,
+      "z_rate": 0.006303096738832557
+    },
+    {
+      "ticker": "JNJ",
+      "feature": "intraday_range",
+      "non_null": 3650,
+      "iqr_outliers": 38,
+      "z_outliers": 18,
+      "both": 18,
+      "iqr_rate": 0.010410958904109589,
+      "z_rate": 0.004931506849315068
+    },
+    {
+      "ticker": "JPM",
+      "feature": "ret_1d",
+      "non_null": 3649,
+      "iqr_outliers": 162,
+      "z_outliers": 56,
+      "both": 56,
+      "iqr_rate": 0.04439572485612497,
+      "z_rate": 0.01534667032063579
+    },
+    {
+      "ticker": "JPM",
+      "feature": "oc_ret",
+      "non_null": 3650,
+      "iqr_outliers": 25,
+      "z_outliers": 9,
+      "both": 9,
+      "iqr_rate": 0.00684931506849315,
+      "z_rate": 0.002465753424657534
+    },
+    {
+      "ticker": "JPM",
+      "feature": "next_oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 25,
+      "z_outliers": 9,
+      "both": 9,
+      "iqr_rate": 0.006851192107426692,
+      "z_rate": 0.002466429158673609
+    },
+    {
+      "ticker": "JPM",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 98,
+      "z_outliers": 20,
+      "both": 20,
+      "iqr_rate": 0.026856673061112633,
+      "z_rate": 0.005480953685941353
+    },
+    {
+      "ticker": "JPM",
+      "feature": "intraday_range",
+      "non_null": 3650,
+      "iqr_outliers": 43,
+      "z_outliers": 23,
+      "both": 23,
+      "iqr_rate": 0.011780821917808219,
+      "z_rate": 0.006301369863013699
+    },
+    {
+      "ticker": "MSFT",
+      "feature": "ret_1d",
+      "non_null": 3647,
+      "iqr_outliers": 163,
+      "z_outliers": 49,
+      "both": 49,
+      "iqr_rate": 0.04469426926240746,
+      "z_rate": 0.013435700575815739
+    },
+    {
+      "ticker": "MSFT",
+      "feature": "oc_ret",
+      "non_null": 3648,
+      "iqr_outliers": 31,
+      "z_outliers": 7,
+      "both": 7,
+      "iqr_rate": 0.00849780701754386,
+      "z_rate": 0.001918859649122807
+    },
+    {
+      "ticker": "MSFT",
+      "feature": "next_oc_ret",
+      "non_null": 3647,
+      "iqr_outliers": 31,
+      "z_outliers": 7,
+      "both": 7,
+      "iqr_rate": 0.008500137098985467,
+      "z_rate": 0.0019193857965451055
+    },
+    {
+      "ticker": "MSFT",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 107,
+      "z_outliers": 21,
+      "both": 21,
+      "iqr_rate": 0.02932310221978624,
+      "z_rate": 0.0057550013702384216
+    },
+    {
+      "ticker": "MSFT",
+      "feature": "intraday_range",
+      "non_null": 3648,
+      "iqr_outliers": 43,
+      "z_outliers": 19,
+      "both": 19,
+      "iqr_rate": 0.011787280701754386,
+      "z_rate": 0.005208333333333333
+    },
+    {
+      "ticker": "SPY",
+      "feature": "ret_1d",
+      "non_null": 3649,
+      "iqr_outliers": 129,
+      "z_outliers": 32,
+      "both": 32,
+      "iqr_rate": 0.03535215127432173,
+      "z_rate": 0.008769525897506167
+    },
+    {
+      "ticker": "SPY",
+      "feature": "oc_ret",
+      "non_null": 3650,
+      "iqr_outliers": 34,
+      "z_outliers": 18,
+      "both": 18,
+      "iqr_rate": 0.009315068493150684,
+      "z_rate": 0.004931506849315068
+    },
+    {
+      "ticker": "SPY",
+      "feature": "next_oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 34,
+      "z_outliers": 18,
+      "both": 18,
+      "iqr_rate": 0.009317621266100301,
+      "z_rate": 0.004932858317347218
+    },
+    {
+      "ticker": "SPY",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 109,
+      "z_outliers": 19,
+      "both": 19,
+      "iqr_rate": 0.029871197588380378,
+      "z_rate": 0.005206906001644286
+    },
+    {
+      "ticker": "SPY",
+      "feature": "intraday_range",
+      "non_null": 3650,
+      "iqr_outliers": 49,
+      "z_outliers": 25,
+      "both": 25,
+      "iqr_rate": 0.013424657534246575,
+      "z_rate": 0.00684931506849315
+    },
+    {
+      "ticker": "WMT",
+      "feature": "ret_1d",
+      "non_null": 3649,
+      "iqr_outliers": 185,
+      "z_outliers": 61,
+      "both": 61,
+      "iqr_rate": 0.050698821594957526,
+      "z_rate": 0.016716908742121128
+    },
+    {
+      "ticker": "WMT",
+      "feature": "oc_ret",
+      "non_null": 3650,
+      "iqr_outliers": 27,
+      "z_outliers": 12,
+      "both": 12,
+      "iqr_rate": 0.0073972602739726025,
+      "z_rate": 0.0032876712328767125
+    },
+    {
+      "ticker": "WMT",
+      "feature": "next_oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 27,
+      "z_outliers": 12,
+      "both": 12,
+      "iqr_rate": 0.007399287476020828,
+      "z_rate": 0.003288572211564812
+    },
+    {
+      "ticker": "WMT",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 85,
+      "z_outliers": 19,
+      "both": 19,
+      "iqr_rate": 0.023294053165250753,
+      "z_rate": 0.005206906001644286
+    },
+    {
+      "ticker": "WMT",
+      "feature": "intraday_range",
+      "non_null": 3650,
+      "iqr_outliers": 36,
+      "z_outliers": 18,
+      "both": 18,
+      "iqr_rate": 0.009863013698630137,
+      "z_rate": 0.004931506849315068
+    },
+    {
+      "ticker": "XOM",
+      "feature": "ret_1d",
+      "non_null": 3649,
+      "iqr_outliers": 142,
+      "z_outliers": 49,
+      "both": 49,
+      "iqr_rate": 0.03891477117018361,
+      "z_rate": 0.013428336530556317
+    },
+    {
+      "ticker": "XOM",
+      "feature": "oc_ret",
+      "non_null": 3650,
+      "iqr_outliers": 22,
+      "z_outliers": 8,
+      "both": 8,
+      "iqr_rate": 0.006027397260273973,
+      "z_rate": 0.002191780821917808
+    },
+    {
+      "ticker": "XOM",
+      "feature": "next_oc_ret",
+      "non_null": 3649,
+      "iqr_outliers": 21,
+      "z_outliers": 8,
+      "both": 8,
+      "iqr_rate": 0.0057550013702384216,
+      "z_rate": 0.0021923814743765417
+    },
+    {
+      "ticker": "XOM",
+      "feature": "rel_volume_20",
+      "non_null": 3649,
+      "iqr_outliers": 104,
+      "z_outliers": 18,
+      "both": 18,
+      "iqr_rate": 0.02850095916689504,
+      "z_rate": 0.004932858317347218
+    },
+    {
+      "ticker": "XOM",
+      "feature": "intraday_range",
+      "non_null": 3650,
+      "iqr_outliers": 44,
+      "z_outliers": 20,
+      "both": 20,
+      "iqr_rate": 0.012054794520547946,
+      "z_rate": 0.005479452054794521
+    }
+  ],
+  "largest_target_moves": [
+    {
+      "ticker": "WMT",
+      "date": "2019-10-28",
+      "next_oc_ret": 0.0261582208,
+      "rel_volume_20": 0.647421907
+    },
+    {
+      "ticker": "WMT",
+      "date": "2016-10-10",
+      "next_oc_ret": 0.0248103047,
+      "rel_volume_20": 0.8855761312
+    },
+    {
+      "ticker": "WMT",
+      "date": "2023-07-06",
+      "next_oc_ret": 0.0241385213,
+      "rel_volume_20": 1.3360309376
+    },
+    {
+      "ticker": "AMZN",
+      "date": "2023-05-12",
+      "next_oc_ret": 0.0237575584,
+      "rel_volume_20": 0.8180762307
+    },
+    {
+      "ticker": "SPY",
+      "date": "2015-06-08",
+      "next_oc_ret": -0.0235160873,
+      "rel_volume_20": 0.9082641221
+    },
+    {
+      "ticker": "WMT",
+      "date": "2020-11-05",
+      "next_oc_ret": -0.0232907382,
+      "rel_volume_20": 0.4985577403
+    },
+    {
+      "ticker": "JPM",
+      "date": "2020-06-18",
+      "next_oc_ret": -0.0230894331,
+      "rel_volume_20": 1.3051649229
+    },
+    {
+      "ticker": "GOOGL",
+      "date": "2018-04-10",
+      "next_oc_ret": 0.0224023302,
+      "rel_volume_20": 1.2241810029
+    },
+    {
+      "ticker": "AMZN",
+      "date": "2022-04-01",
+      "next_oc_ret": 0.0222879757,
+      "rel_volume_20": 1.2134269214
+    },
+    {
+      "ticker": "CAT",
+      "date": "2010-06-18",
+      "next_oc_ret": -0.0220383229,
+      "rel_volume_20": 1.6873674871
+    }
+  ],
+  "treatment": {
+    "returns": "retained",
+    "rel_volume_20": {
+      "transform": "log1p",
+      "cap_train_p01": 0.33089311586018116,
+      "cap_train_p99": 1.1920787075328305
+    },
+    "intraday_range": {
+      "cap_train_p01": 0.00295908009719557,
+      "cap_train_p99": 0.031451375047153465
+    },
+    "news_count": "log1p, retained"
+  },
+  "stats_after_treatment_train": [
+    {
+      "feature": "rel_volume_20",
+      "count": 23448,
+      "mean": 1.0121961055912367,
+      "std": 0.5528703933098975,
+      "min": 0.17861084957192305,
+      "max": 16.281289235694036,
+      "skewness": 9.083548139511112,
+      "kurtosis": 157.63518625654115,
+      "q1": 0.7269978445234121,
+      "median": 0.9289399457981916,
+      "q3": 1.1913647800157963
+    },
+    {
+      "feature": "rel_volume_t",
+      "count": 23448,
+      "mean": 0.6736527445259599,
+      "std": 0.17671793289303347,
+      "min": 0.33089311586018116,
+      "max": 1.1920787075328305,
+      "skewness": 0.5053857625930743,
+      "kurtosis": 0.04463473183298694,
+      "q1": 0.5463845510591953,
+      "median": 0.6569706011415078,
+      "q3": 0.784524536949714
+    },
+    {
+      "feature": "intraday_range",
+      "count": 23458,
+      "mean": 0.01435351877845014,
+      "std": 0.006303984396497219,
+      "min": 0.00030376485242211324,
+      "max": 0.04475507819811914,
+      "skewness": 0.5806405028254135,
+      "kurtosis": 0.28971015011767465,
+      "q1": 0.009732165149879629,
+      "median": 0.013716243709621132,
+      "q3": 0.01827213692607209
+    },
+    {
+      "feature": "intraday_range_t",
+      "count": 23458,
+      "mean": 0.014331934651552218,
+      "std": 0.006195144483126895,
+      "min": 0.00295908009719557,
+      "max": 0.031451375047153465,
+      "skewness": 0.48883709282945964,
+      "kurtosis": -0.1531842412178248,
+      "q1": 0.009732165149879629,
+      "median": 0.013716243709621132,
+      "q3": 0.01827213692607209
+    }
+  ],
+  "sentiment": {
+    "stats_by_source": [
+      {
+        "source": "external",
+        "feature": "sentiment",
+        "count": 7484,
+        "mean": -0.013818368074113678,
+        "std": 0.6877372169690705,
+        "min": -1.0,
+        "max": 1.0,
+        "skewness": 0.013581146033556316,
+        "kurtosis": -0.9871971303983327,
+        "q1": -0.3333333333333333,
+        "median": 0.0,
+        "q3": 0.3333333333333333
+      },
+      {
+        "source": "external",
+        "feature": "sentiment_hits",
+        "count": 7484,
+        "mean": 3.994521646178514,
+        "std": 2.2945232654230656,
+        "min": 0.0,
+        "max": 8.0,
+        "skewness": 0.011555267878634248,
+        "kurtosis": -0.7289500378976985,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 6.0
+      },
+      {
+        "source": "nasdaq",
+        "feature": "sentiment",
+        "count": 4515,
+        "mean": 0.02111480251015136,
+        "std": 0.6772805311838656,
+        "min": -1.0,
+        "max": 1.0,
+        "skewness": -0.043970494542613675,
+        "kurtosis": -0.9300946276672559,
+        "q1": -0.3333333333333333,
+        "median": 0.0,
+        "q3": 0.3333333333333333
+      },
+      {
+        "source": "nasdaq",
+        "feature": "sentiment_hits",
+        "count": 4515,
+        "mean": 4.049612403100776,
+        "std": 2.2782167986175508,
+        "min": 0.0,
+        "max": 8.0,
+        "skewness": -0.008987070175007219,
+        "kurtosis": -0.7052820742415613,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 6.0
+      }
+    ],
+    "share_with_lexicon_hit": 0.8940745062088508,
+    "after_close_rolled_forward": 4690
+  },
+  "macro": {
+    "market_source": "SPY",
+    "vol_regime_thresholds_train": {
+      "calm_max": 0.1990944872565548,
+      "normal_max": 0.23920033242959265
+    },
+    "rate_proxy": false,
+    "columns": [
+      "mkt_vol_20",
+      "mkt_trend_200",
+      "vol_regime"
+    ]
+  },
+  "vol_regime_counts_by_split": [
+    {
+      "split": "test",
+      "vol_regime": 0,
+      "count": 322
+    },
+    {
+      "split": "test",
+      "vol_regime": 1,
+      "count": 216
+    },
+    {
+      "split": "test",
+      "vol_regime": 2,
+      "count": 243
+    },
+    {
+      "split": "train",
+      "vol_regime": null,
+      "count": 2
+    },
+    {
+      "split": "train",
+      "vol_regime": 0,
+      "count": 782
+    },
+    {
+      "split": "train",
+      "vol_regime": 1,
+      "count": 781
+    },
+    {
+      "split": "train",
+      "vol_regime": 2,
+      "count": 781
+    },
+    {
+      "split": "validation",
+      "vol_regime": 0,
+      "count": 219
+    },
+    {
+      "split": "validation",
+      "vol_regime": 1,
+      "count": 115
+    },
+    {
+      "split": "validation",
+      "vol_regime": 2,
+      "count": 189
+    }
+  ],
+  "impute_scale_train": {
+    "ret_1d": {
+      "median": 0.0004713400701819026,
+      "mean": 0.00042466925465846947,
+      "std": 0.015809581962707375
+    },
+    "ret_5d": {
+      "median": 0.0015222437575888037,
+      "mean": 0.002129637189594533,
+      "std": 0.03528821945908078
+    },
+    "ret_20d": {
+      "median": 0.007159616405202129,
+      "mean": 0.008627495717227143,
+      "std": 0.07080654788562259
+    },
+    "ma_gap_20": {
+      "median": 0.0029097101147101956,
+      "mean": 0.0032319772843450644,
+      "std": 0.03915626896566837
+    },
+    "vol_20": {
+      "median": 0.014275994762892569,
+      "mean": 0.015069554030777409,
+      "std": 0.004818260647367982
+    },
+    "intraday_range_t": {
+      "median": 0.013716415564737103,
+      "mean": 0.01433188217763189,
+      "std": 0.0061948830003611816
+    },
+    "rel_volume_t": {
+      "median": 0.6569706011415078,
+      "mean": 0.6736442114602925,
+      "std": 0.1766731314562603
+    },
+    "log_news_count_5s": {
+      "median": 0.6931471805599453,
+      "mean": 0.8280366643249699,
+      "std": 0.5606788208921711
+    },
+    "sent_mean_5s": {
+      "median": 0.0,
+      "mean": -0.0005344994827092403,
+      "std": 0.4694516353848793
+    },
+    "has_news_5s": {
+      "median": 1.0,
+      "mean": 0.7574168797953964,
+      "std": 0.42865415224602677
+    },
+    "mkt_vol_20": {
+      "median": 0.21812745453245658,
+      "mean": 0.22992422714024585,
+      "std": 0.06425752799738568
+    },
+    "mkt_trend_200": {
+      "median": 0.05664740516677336,
+      "mean": 0.04815445427394264,
+      "std": 0.11555854619999359
+    },
+    "vol_regime": {
+      "median": 1.0,
+      "mean": 0.9995737425404945,
+      "std": 0.8162527964478885
+    }
+  },
+  "ablation_tiers": {
+    "market": {
+      "columns": [
+        "ret_1d_z",
+        "ret_5d_z",
+        "ret_20d_z",
+        "ma_gap_20_z",
+        "vol_20_z",
+        "intraday_range_t_z",
+        "rel_volume_t_z"
+      ],
+      "vector_size": 7
+    },
+    "market+news": {
+      "columns": [
+        "ret_1d_z",
+        "ret_5d_z",
+        "ret_20d_z",
+        "ma_gap_20_z",
+        "vol_20_z",
+        "intraday_range_t_z",
+        "rel_volume_t_z",
+        "log_news_count_5s_z"
+      ],
+      "vector_size": 8
+    },
+    "market+news+sentiment_macro": {
+      "columns": [
+        "ret_1d_z",
+        "ret_5d_z",
+        "ret_20d_z",
+        "ma_gap_20_z",
+        "vol_20_z",
+        "intraday_range_t_z",
+        "rel_volume_t_z",
+        "log_news_count_5s_z",
+        "sent_mean_5s_z",
+        "has_news_5s_z",
+        "mkt_vol_20_z",
+        "mkt_trend_200_z",
+        "vol_regime_z"
+      ],
+      "vector_size": 13
+    }
+  },
+  "scaled_mean_by_split": [
+    {
+      "split": "test",
+      "ret_1d": 0.027752177,
+      "ret_5d": 0.0630634813,
+      "ret_20d": 0.1260440539,
+      "ma_gap_20": 0.1046896325,
+      "vol_20": 0.1187549859,
+      "intraday_range_t": 0.0094751944,
+      "rel_volume_t": -0.0058781231,
+      "log_news_count_5s": -0.0337312051,
+      "sent_mean_5s": -0.0133765854,
+      "has_news_5s": -0.036270456,
+      "mkt_vol_20": -0.2390308306,
+      "mkt_trend_200": -0.098912536,
+      "vol_regime": -0.1234006324
+    },
+    {
+      "split": "train",
+      "ret_1d": -9.691972525e-17,
+      "ret_5d": -2.628947547e-16,
+      "ret_20d": -1.235726497e-16,
+      "ma_gap_20": -1.405336016e-16,
+      "vol_20": 0.0,
+      "intraday_range_t": -0.0,
+      "rel_volume_t": 0.0,
+      "log_news_count_5s": -0.0,
+      "sent_mean_5s": 0.0,
+      "has_news_5s": 0.0,
+      "mkt_vol_20": 0.0,
+      "mkt_trend_200": -0.0,
+      "vol_regime": -9.457245066e-17
+    },
+    {
+      "split": "validation",
+      "ret_1d": 0.0042531006,
+      "ret_5d": 0.0108204936,
+      "ret_20d": 0.008404122,
+      "ma_gap_20": 0.0136292161,
+      "vol_20": -0.0680404999,
+      "intraday_range_t": 0.0188419358,
+      "rel_volume_t": -0.0207264915,
+      "log_news_count_5s": -0.023129197,
+      "sent_mean_5s": 0.015746686,
+      "has_news_5s": -0.0184178579,
+      "mkt_vol_20": -0.0184670396,
+      "mkt_trend_200": 0.2516513028,
+      "vol_regime": -0.0697518213
+    }
+  ],
+  "correlation_train": {
+    "columns": [
+      "ret_1d",
+      "ret_5d",
+      "ret_20d",
+      "ma_gap_20",
+      "vol_20",
+      "intraday_range_t",
+      "rel_volume_t",
+      "log_news_count_5s",
+      "sent_mean_5s",
+      "has_news_5s",
+      "mkt_vol_20",
+      "mkt_trend_200",
+      "vol_regime",
+      "next_oc_ret"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.4457,
+        0.2226,
+        0.3829,
+        0.0021,
+        0.0109,
+        -0.0025,
+        -0.0021,
+        -0.0055,
+        -0.0035,
+        -0.0069,
+        0.0091,
+        -0.005,
+        -0.0006
+      ],
+      [
+        0.4457,
+        1.0,
+        0.5001,
+        0.7649,
+        0.0027,
+        0.002,
+        0.0028,
+        -0.009,
+        -0.0074,
+        -0.009,
+        -0.0134,
+        0.0196,
+        -0.0062,
+        -0.004
+      ],
+      [
+        0.2226,
+        0.5001,
+        1.0,
+        0.8539,
+        0.0215,
+        0.0037,
+        0.0068,
+        0.0266,
+        -0.0051,
+        0.0168,
+        -0.0051,
+        0.0364,
+        -0.0115,
+        0.0033
+      ],
+      [
+        0.3829,
+        0.7649,
+        0.8539,
+        1.0,
+        -0.0007,
+        0.0029,
+        0.0018,
+        0.0171,
+        0.0009,
+        0.0057,
+        -0.0113,
+        0.032,
+        -0.0063,
+        0.0005
+      ],
+      [
+        0.0021,
+        0.0027,
+        0.0215,
+        -0.0007,
+        1.0,
+        0.005,
+        0.0095,
+        0.0184,
+        -0.0154,
+        0.0332,
+        0.1006,
+        -0.0072,
+        0.0693,
+        0.0035
+      ],
+      [
+        0.0109,
+        0.002,
+        0.0037,
+        0.0029,
+        0.005,
+        1.0,
+        -0.0033,
+        -0.0036,
+        -0.0123,
+        -0.0074,
+        -0.014,
+        -0.0044,
+        -0.0088,
+        -0.0011
+      ],
+      [
+        -0.0025,
+        0.0028,
+        0.0068,
+        0.0018,
+        0.0095,
+        -0.0033,
+        1.0,
+        -0.0022,
+        0.0036,
+        -0.0047,
+        0.0,
+        0.0066,
+        0.0028,
+        -0.0127
+      ],
+      [
+        -0.0021,
+        -0.009,
+        0.0266,
+        0.0171,
+        0.0184,
+        -0.0036,
+        -0.0022,
+        1.0,
+        0.0021,
+        0.8358,
+        0.008,
+        -0.0135,
+        0.0099,
+        -0.0068
+      ],
+      [
+        -0.0055,
+        -0.0074,
+        -0.0051,
+        0.0009,
+        -0.0154,
+        -0.0123,
+        0.0036,
+        0.0021,
+        1.0,
+        -0.0006,
+        0.0129,
+        -0.0073,
+        0.0078,
+        0.0068
+      ],
+      [
+        -0.0035,
+        -0.009,
+        0.0168,
+        0.0057,
+        0.0332,
+        -0.0074,
+        -0.0047,
+        0.8358,
+        -0.0006,
+        1.0,
+        0.0041,
+        -0.0027,
+        0.0018,
+        -0.0039
+      ],
+      [
+        -0.0069,
+        -0.0134,
+        -0.0051,
+        -0.0113,
+        0.1006,
+        -0.014,
+        0.0,
+        0.008,
+        0.0129,
+        0.0041,
+        1.0,
+        -0.1842,
+        0.7961,
+        -0.01
+      ],
+      [
+        0.0091,
+        0.0196,
+        0.0364,
+        0.032,
+        -0.0072,
+        -0.0044,
+        0.0066,
+        -0.0135,
+        -0.0073,
+        -0.0027,
+        -0.1842,
+        1.0,
+        -0.1376,
+        -0.0089
+      ],
+      [
+        -0.005,
+        -0.0062,
+        -0.0115,
+        -0.0063,
+        0.0693,
+        -0.0088,
+        0.0028,
+        0.0099,
+        0.0078,
+        0.0018,
+        0.7961,
+        -0.1376,
+        1.0,
+        -0.0021
+      ],
+      [
+        -0.0006,
+        -0.004,
+        0.0033,
+        0.0005,
+        0.0035,
+        -0.0011,
+        -0.0127,
+        -0.0068,
+        0.0068,
+        -0.0039,
+        -0.01,
+        -0.0089,
+        -0.0021,
+        1.0
+      ]
+    ]
+  }
+}
