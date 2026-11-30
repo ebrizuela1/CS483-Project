@@ -51,6 +51,13 @@ def save(name):
     plt.close()
 
 
+def similar_pairs(model, hashed_data, max_distance):
+    """self similarity join -> (a, b, dist) with a < b. hashed_data must come from model.transform.
+    the distance column is read by position because spark connect can ignore distCol and name it 'distCol'."""
+    joined = model.approxSimilarityJoin(hashed_data, hashed_data, max_distance, distCol="dist")
+    return joined.select(F.col("datasetA.id").alias("a"), F.col("datasetB.id").alias("b"), F.col(joined.columns[-1]).alias("dist")).filter("a < b")
+
+
 # COMMAND ----------
 # 1. shingles: lowercase word tokens plus word bigrams, as a set per headline.
 # bigrams keep word order, unigrams keep short headlines comparable.
@@ -74,9 +81,7 @@ t0 = time.time()
 lsh = MinHashLSH(inputCol="vec", outputCol="hashes", numHashTables=TABLES, seed=SEED).fit(docs)
 hashed = lsh.transform(docs).cache()
 pairs = (
-    lsh.approxSimilarityJoin(hashed, hashed, max(THRESHOLDS), distCol="dist")
-    .select(F.col("datasetA.id").alias("a"), F.col("datasetB.id").alias("b"), "dist")
-    .filter("a < b")
+    similar_pairs(lsh, hashed, max(THRESHOLDS))
     .cache()
 )
 n_pairs = pairs.count()
@@ -119,9 +124,7 @@ rec = []
 for k in TABLE_SWEEP:
     t0 = time.time()
     m = MinHashLSH(inputCol="vec", outputCol="hashes", numHashTables=k, seed=SEED).fit(sub)
-    found = m.approxSimilarityJoin(sub, sub, max(THRESHOLDS), distCol="dist").select(
-        F.col("datasetA.id").alias("a"), F.col("datasetB.id").alias("b"), "dist"
-    ).filter("a < b").cache()
+    found = similar_pairs(m, m.transform(sub), max(THRESHOLDS)).cache()
     found.count()
     secs = time.time() - t0
     for t in THRESHOLDS:
