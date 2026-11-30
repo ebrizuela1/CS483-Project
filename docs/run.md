@@ -25,7 +25,7 @@ databricks secrets list-secrets tradingcs483
 
 ## 2. compute
 
-- open each notebook from your git folder on `main` (or `feat-db` before merge)
+- open each notebook from your git folder on `main`
 - compute selector -> serverless, environment -> version 4 or later
 - do not `%pip install pyspark`
 
@@ -38,10 +38,10 @@ databricks secrets list-secrets tradingcs483
 | raw files, configs, results | `/Volumes/dataset/source_data/project_files/TradingCS483_multisource/<run_tag>_full/` |
 | alpaca keys | secret scope `tradingcs483`, keys `alpaca-key-id`, `alpaca-secret-key` |
 
-current run is `fnspid_sip_cat_xom_wmt_2019_full`, its config is
+current run is `fnspid_sip_10_2019_full` (10 stocks), its config is
 
 ```python
-CONFIG_PATH = '/Volumes/dataset/source_data/project_files/TradingCS483_multisource/fnspid_sip_cat_xom_wmt_2019_full/config.json'
+CONFIG_PATH = '/Volumes/dataset/source_data/project_files/TradingCS483_multisource/fnspid_sip_10_2019_full/config.json'
 ```
 
 ## 4. models and figures only (reuses downloaded data)
@@ -68,4 +68,4 @@ never run two copies of 02 on the same `RUN_TAG`.
 
 ## 7. spark dag screenshots
 
-while a cell of 03 or 04 runs, open the spark ui link under the cell (or query profile on serverless) and screenshot the job dag.
+serverless has no spark ui. under a cell output click see performance -> pick a query -> see query profile -> graph view. past runs are in query history (sidebar). the notebook task graphs are the `MAIN_DAG` and `FNSPID_DAG` jobs in jobs & pipelines (tasks tab), saved in `docs/figures/dag/`.

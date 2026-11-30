@@ -17,16 +17,26 @@ Predict the next session open to close return of each stock from information ava
 
 Do SEC financial reports and FNSPID news headlines improve forecasts of next session open to close returns beyond daily and intraday market data, and does a cost aware trading policy built on them beat cash, equal weight, and momentum strategies?
 
+## Deliverables
+
+Every requirement and where it lives: [docs/requirements_checklist.md](docs/requirements_checklist.md).
+
+| Requirement | Document |
+| --- | --- |
+| 1. data selection | [docs/data_selection.md](docs/data_selection.md) |
+| 3. EDA and cleaning | [docs/EDA.md](docs/EDA.md), per teammate in [docs/eda/](docs/eda/) |
+| 4. machine learning | [docs/ML.md](docs/ML.md) |
+
 ## Data Plan
 
 ### Necessary Data
 
-- **Text.** FNSPID news headlines and SEC filings
-- **Numerical.** FNSPID daily prices, Yahoo Finance daily bars, Alpaca minute bars
+- Text: FNSPID news headlines, SEC 10-K and 10-Q filings
+- Numerical: Yahoo Finance daily bars, Alpaca minute bars, SEC company facts, FNSPID daily prices (profiling only)
 
 ### How
 
-Data comes from public datasets or is scraped from relevant websites.
+FNSPID from Hugging Face, plus the Alpaca, Yahoo Finance, and SEC EDGAR APIs. Nothing is scraped.
 
 ### Where
 
@@ -35,7 +45,7 @@ Data comes from public datasets or is scraped from relevant websites.
 | FNSPID ([GitHub](https://github.com/Zdong104/FNSPID_Financial_News_Dataset), [Hugging Face](https://huggingface.co/datasets/Zihan1004/FNSPID), [arXiv](https://arxiv.org/abs/2402.06698)) | daily prices (5,231 tickers, 1962 to 2023), news (tagged from 2009) |
 | [Alpaca Market Data API](https://docs.alpaca.markets/docs/historical-stock-data-1) | minute bars, needs API keys |
 | [Yahoo Finance via yfinance](https://github.com/ranaroussi/yfinance) | daily bars, no key |
-| [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | Filings, earnings releases, and footnotes |
+| [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | 10-K and 10-Q text, company facts (revenue, income, liabilities) |
 
 ## Data Mining Task
 
@@ -43,8 +53,8 @@ Data comes from public datasets or is scraped from relevant websites.
 
 - Spark ETL into bronze, silver, gold Delta tables: exchange calendar alignment, validation, quarantine, exact dedup
 - Minute bars aggregated to daily features (realized volatility, up minute share, last hour volume, coverage)
-- Price features: past returns, volatility, RSI, trend slope, SPY context
-- Text features: FNSPID headline counts (1 and 7 day), word list tone, negative share, plus SEC report tone, length, age
+- Price features: returns over 1, 5, 20 sessions, 20 session volatility, relative volume, daily range, SPY returns
+- Text features: FNSPID headline counts (1 and 7 day), word list tone, negative share, plus SEC report tone, length, age, revenue growth, profit margin, liabilities to assets
 - `pyspark.ml` random forest regression, three variants (market, + reports, + news), tree settings chosen by validation RMSE
 - Evaluation: MAE, RMSE, direction accuracy vs always up, interval coverage, backtest after 5 bps per side vs cash, equal weight, 5 day momentum
 
@@ -66,22 +76,21 @@ Data comes from public datasets or is scraped from relevant websites.
 - **Check in.** Once a week
 - **Code.** Work on branches and merge to `main` through pull requests
 
-## Project requirements
-
-Each formal requirement and where it lives: [docs/requirements_checklist.md](docs/requirements_checklist.md).
-
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | `notebooks/00_setup.py`, `01_ingest.py`, `02_eda_fnspid_full.py`, `ml_smoke_test.py` | full FNSPID ingestion and profiling, serverless ML smoke test (`workspace.profitable`) |
 | `notebooks/01_checkpoint_databricks.py`, `02_historical_sources.ipynb`, `03_multisource_features.ipynb`, `03b_pipeline_eda.py`, `04_model_comparison.ipynb`, `05_results_and_figures.ipynb` | multisource pipeline: checkpoint, sources, features, EDA, model comparison, results (`dataset`) |
+| `notebooks/eda/` | per teammate EDA: features, news, filings, minute bars |
 | `notebooks/TradingCS483_Quickstart.ipynb` | local / Colab walkthrough of the `tradingcs483` CLI |
 | `src/tradingcs483/` | pipeline package: providers, lake (bronze/silver), features, model, backtest, report, CLI |
 | `configs/` | pipeline run configurations (`demo`, `pilot`, `intraday`, walk-forward folds) |
 | `tests/` | pytest suite (CI: `.github/workflows/tests.yml`) |
-| `docs/ML.md` | research question, method, setup, metrics, results |
-| `docs/` | data selection, Databricks setup, run steps, requirements checklist |
+| `docs/data_selection.md`, `docs/EDA.md`, `docs/ML.md` | required reports |
+| `docs/eda/` | per teammate EDA write ups |
+| `docs/figures/` | EDA and ML figures, job and query DAGs |
+| `docs/requirements_checklist.md`, `docs/run.md`, `docs/databricks-setup.md` | requirement map, run steps, CLI setup |
 | `docs/project/`, `Proj-Requirements.pdf` | course proposal and requirements |
 | `databricks.yml` | Databricks bundle config for the VS Code extension |
 | `examples/synthetic_check/` | outputs of an end-to-end synthetic run |
@@ -97,7 +106,7 @@ Setup is in [docs/databricks-setup.md](docs/databricks-setup.md). Full run steps
 
 - `notebooks/00_setup.py` -> `01_ingest.py` -> `02_eda_fnspid_full.py`: full FNSPID into `workspace.profitable`, then profiling.
 - `notebooks/02_historical_sources.ipynb` -> `03` -> `03b_pipeline_eda.py` -> `04` -> `05`: multisource pipeline (sources, features,
-  EDA, random forest comparison, figures). Needs Alpaca keys in a Databricks secret scope, an SEC contact email,
+  EDA, random forest comparison, figures). The `notebooks/eda/` notebooks run any time after `03`. Needs Alpaca keys in a Databricks secret scope, an SEC contact email,
   and catalog, schema, and volume names set in the settings cell of `02_historical_sources.ipynb`.
 
 ### Local tests and synthetic demo
@@ -111,4 +120,4 @@ python -m pytest -q
 python -m tradingcs483 demo --config configs/demo.yaml
 ```
 
-The demo uses synthetic data and only checks the software. Method and results are in [docs/ML.md](docs/ML.md).
+The demo uses synthetic data and only checks the software.
