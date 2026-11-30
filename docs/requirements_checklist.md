@@ -13,6 +13,6 @@ status: **done**, **needs fixing** (exists but outdated or incomplete), **missin
 | 3 | summary stats, plots, outlier checks | `EDA.md` | missing |
 | 3 | `EDA.md` with Spark DAGs | `EDA.md` | missing |
 | 4 | PySpark ML pipeline, split, metrics | `notebooks/02_historical_sources.ipynb` -> `03_multisource_features` -> `04_model_comparison` -> `05_results_and_figures` | done |
-| 4 | `ML.md` with visualizations and Spark DAGs | `ML.md` | missing: figures exist in the run `presentation/` folder on Databricks |
+| 4 | `ML.md` with visualizations and Spark DAGs | [ML.md](../ML.md) | needs fixing: 3 stock results until the 10 stock run finishes, figures not yet in `docs/figures/ml/`, DAG screenshot pending |
 | 4 | extra analysis (4 credit students) | daily pilot in `notebooks/01_checkpoint_databricks.py` | only if required |
 | 5 | 10 minute presentation: catalog screenshot, problem, features, algorithm, Spark DAG, evaluation, conclusions | [slides](https://docs.google.com/presentation/d/1v5hyYOW644yzTqXENOxu_sVrPE7YvJ4yd65lmn_Wq5Q/edit) | in progress |

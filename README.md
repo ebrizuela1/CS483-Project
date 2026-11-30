@@ -80,7 +80,8 @@ Each formal requirement and where it lives: [docs/requirements_checklist.md](doc
 | `src/tradingcs483/` | pipeline package: providers, lake (bronze/silver), features, model, backtest, report, CLI |
 | `configs/` | pipeline run configurations (`demo`, `pilot`, `intraday`, walk-forward folds) |
 | `tests/` | pytest suite (CI: `.github/workflows/tests.yml`) |
-| `docs/` | data selection, environment checkpoint, methodology, news/reports, validation status, Databricks setup, run steps |
+| `ML.md` | research question, method, setup, metrics, results |
+| `docs/` | data selection, Databricks setup, run steps, requirements checklist |
 | `docs/project/`, `Proj-Requirements.pdf` | course proposal and requirements |
 | `databricks.yml` | Databricks bundle config for the VS Code extension |
 | `examples/synthetic_check/` | outputs of an end-to-end synthetic run |
@@ -110,5 +111,4 @@ python -m pytest -q
 python -m tradingcs483 demo --config configs/demo.yaml
 ```
 
-The demo uses synthetic data and only checks the software. See [methodology](docs/methodology.md) and
-[validation status](docs/validation_status.md).
+The demo uses synthetic data and only checks the software. Method and results are in [ML.md](ML.md).

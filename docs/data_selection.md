@@ -118,8 +118,6 @@ Market data clean: 0 nulls, 0 duplicate sessions, 0 OHLC violations, 0 quarantin
 - **Selection bias.** News every month required, so only large, heavily covered companies.
 - **Survivorship.** Current companies only, no delisting correction.
 - **Timestamps.** Unverified, so the next session delay may miss same day signal.
-<!-- - **Sample size.** 687 test rows, standard error about 0.019 on direction accuracy. -->
 - **Text features.** Short word list, tone 0 for most headlines.
 - **Revisions.** Yahoo prices adjusted after the fact, SEC facts revisable.
-<!-- - **Costs.** 5 bps per side assumed, no slippage or impact. -->
 - **Update frequency.** FNSPID ends Jan 2024, no extension past Nov 2023 without a new news source.

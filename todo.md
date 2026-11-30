@@ -2,27 +2,6 @@
 
 baseline is the khoi pipeline. real run done on nov 26: `fnspid_sip_cat_xom_wmt_2019_full`, experiment `rf_20261126T223510_f1dd9b`, outputs in `/Volumes/dataset/source_data/project_files/TradingCS483_multisource/...`
 
-## access
-
-- [x] catalog `dataset` all privileges for astan27
-- [x] secret scope `tradingcs483` read for astan27, ebriz2, dillonfp
-- [X] khoi grants catalog `dataset` all privileges to ebriz2 and dillonfp
-
-## delete
-
-- [x] `docs/Dillonpath example readme.md`, placeholder
-- [x] `docs/news_reports.md`, half duplicates data_selection.md (lines 37 to 64)
-- [x] "november 15 update" banner in readme, data_selection, environment_checkpoint, methodology, validation_status
-
-## readme
-
-- [x] cut lines 85 to 247, pasted package readme
-- [x] data plan names fnspid as the source, drop unlinked kaggle row
-- [x] username mapping table (asxvi, ebrizuela1, dillonpath, KhoiLe01 -> names, netids)
-- [x] kanban columns match board (backlog, ready, in progress, in review, done)
-- [x] goal and research question state the baseline task (next session open to close return, cat xom wmt, prices vs + reports vs + news, after costs)
-- [x] layout table lists databricks.yml, docs/project, plus project requirements table with status
-
 ## code
 
 - [x] `notebooks/03b_pipeline_eda.py` (runs after 03, before 04), stats, per stock iqr and z outliers, integrity checks, 5 plots in the run `eda/` folder. ran on databricks, success
@@ -39,16 +18,17 @@ baseline is the khoi pipeline. real run done on nov 26: `fnspid_sip_cat_xom_wmt_
 
 ## docs/data_selection.md (required deliverable)
 
-- [ ] rewrite around baseline sources with measured counts (minutes 2,703,216, daily 5,360, headlines 18,558 from 15.4M record fnspid scan, filings 84, snapshots 2,161) plus full fnspid tables (20.15M price rows, 28.6M news rows, 30 gb raw)
-- [ ] fnspid link and license (cc by-nc 4.0), alpaca, yahoo, sec terms
-- [ ] 5 vs with real evidence, veracity covers untagged rows, duplicates, midnight timestamps, no news before 2009
-- [ ] fix broken `reports/data_profile.json` link
+- [x] rewrite around baseline sources with measured counts (minutes 2,703,216, daily 5,360, headlines 18,558 from 15.4M record fnspid scan, filings 84, snapshots 2,161) plus full fnspid tables (20.15M price rows, 28.6M news rows, 30 gb raw)
+- [x] fnspid link and license (cc by-nc 4.0), alpaca, yahoo, sec terms
+- [x] 5 vs with real evidence, veracity covers untagged rows, duplicates, midnight timestamps, no news before 2009
+- [x] fix broken `reports/data_profile.json` link
+- [ ] update pipeline counts after the 10 stock run
 
 ## other docs
 
-- [ ] `environment_checkpoint.md`: fill `[fill]` placeholders, serverless not classic, member table, drop widget step
-- [ ] `methodology.md`: splits match the run (cat, xom, wmt, train 2018 to 2020, val 2021, cal 2022, test jan to nov 2023), cost 5 bps and regressor only per `04_model_comparison`
-- [ ] `validation_status.md`: real runs on databricks nov 26 (01_checkpoint env test + daily pilot, multisource 02 to 05), workspace and ci exist, versions pinned in requirements-local.txt
+- [x] deleted `environment_checkpoint.md`, `validation_status.md`, `news_reports.md`
+- [x] `methodology.md` folded into `ML.md` (method corrected to the run: 2019 to 2023 splits, 5 bps, regressor only)
+- [ ] `ML.md`: swap in 10 stock results, copy figures to `docs/figures/ml/`, add dag screenshot
 - [ ] `02_historical_sources.ipynb` intro cell matches its settings cell
 
 ## presentation
@@ -64,7 +44,6 @@ baseline is the khoi pipeline. real run done on nov 26: `fnspid_sip_cat_xom_wmt_
 - [x] close superseded issues #7, #11, #13 to #16. open as reference #12, #19. open and needed #10, #17, #18
 - [ ] reword #10, #17, #18 for the baseline
 - note: `ml_smoke_test.py` fails as a default serverless job (spark ml not whitelisted), works with databricks connect or environment version 4 or later. same before config.py removal
-- [ ] optional: fold `docs/news_reports.md` into methodology.md
 - keep: `src/tradingcs483`, `configs/`, `tests/`, ci, `01_checkpoint_databricks.py` (ran on databricks, env test + daily pilot)
 
 ## board and merge
