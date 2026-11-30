@@ -1,5 +1,7 @@
 # News EDA (FNSPID headlines)
 
+Code is [notebooks/eda/eda_news.py](../../notebooks/eda/eda_news.py), run on the news and features tables of `fnspid_sip_10_2019_full`.
+
 We looked at 56,594 headlines across our 10 stocks. Main takeaway: the number of headlines seems to matter (more news
 before a session means a bigger move), but the word list tone is almost always 0 so it doesn't tell us much. Neither
 one helps with predicting up vs down.
@@ -20,7 +22,7 @@ Most headlines (93%) come out on weekdays, pretty evenly. About 7% are on weeken
 then they get pushed to Monday's open. So Monday's news features can include up to 3 days of headlines, something
 to keep in mind.
 
-![](eda/news_weekday.png)
+![headlines by weekday](../figures/eda/news_weekday.png)
 
 ## 2. Headlines per stock
 
@@ -65,7 +67,7 @@ to keep in mind.
 - With headlines this short the word list doesn't pick up much. Something like FinBERT on the headline text would
   probably work better.
 
-![](eda/news_tone_hist.png)
+![headline tone histogram](../figures/eda/news_tone_hist.png)
 
 ## 4. Does more news mean bigger moves?
 
@@ -88,4 +90,4 @@ so no lookahead) and dropped the purged boundary rows. 12,340 rows total.
   2020. Splitting it by stock or year would be a good next check.
 - This makes news count seem more useful for predicting volatility than for predicting direction.
 
-![](eda/news_count_vs_abs_return.png)
+![absolute return by headline count](../figures/eda/news_count_vs_abs_return.png)
