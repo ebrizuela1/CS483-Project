@@ -1,0 +1,4 @@
+symbol,date,next_date,prediction,p_up,return_lower,return_upper,signal,exit_rule,as_of_only,data_kind
+AAA,2024-12-31,2025-01-02,-0.0006120386975313186,0.5414767134866585,-0.01639297534877275,0.015168897953710113,STAY_CASH,Close at the end of the entry session; no overnight position.,True,synthetic
+BBB,2024-12-31,2025-01-02,-0.000426457032198135,0.4213905165243832,-0.016207393683439566,0.015354479619043297,STAY_CASH,Close at the end of the entry session; no overnight position.,True,synthetic
+CCC,2024-12-31,2025-01-02,-0.0011914353190875821,0.5036714990725945,-0.01697237197032901,0.014589501332153849,STAY_CASH,Close at the end of the entry session; no overnight position.,True,synthetic

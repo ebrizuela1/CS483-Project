@@ -1,14 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "profitable"
 version = "0.1.0"
+description = "Spark market-data engineering and reproducible stock-signal research"
 requires-python = "==3.12.*"
 dependencies = [
+  "PyYAML>=6,<7", "requests>=2.32,<3", "numpy>=1.26,<3",
+  "beautifulsoup4>=4.12,<5", "pandas>=2.2,<3", "exchange-calendars>=4.5,<5",
 ]
 
+# Local Spark stack (pyspark, yfinance) lives in requirements-local.txt, not here: uv resolves this file
+# against the Databricks serverless pins in [tool.uv], which yfinance 1.8.0 does not fit, and pyspark
+# cannot share an environment with databricks-connect.
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+notebook = ["jupyterlab>=4,<5"]
+
+[project.scripts]
+tradingcs483 = "tradingcs483.cli:main"
+
+# uv group for the Databricks VS Code extension (uv sync)
 [dependency-groups]
 dev = [
     "databricks-connect~=18.2.0",
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["spark: integration test that starts a local Spark JVM"]
 
 [tool.databricks.environment]
 environment_version = "5"

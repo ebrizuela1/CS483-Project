@@ -1,0 +1,21 @@
+name: synthetic_software_check
+root: data/demo
+provider: synthetic
+feed: synthetic
+interval: 1Day
+symbols: [AAA, BBB, CCC, SPY]
+benchmark: SPY
+start: '2020-01-01'
+end: '2025-01-01'
+train_end: '2022-01-01'
+validation_end: '2023-01-01'
+calibration_end: '2024-01-01'
+trees: 8
+max_depth: 3
+min_instances_per_node: 20
+min_partition_rows: 100
+min_validation_trades: 10
+probability_thresholds: [0.5, 0.6]
+return_thresholds: [0.0, 0.002]
+spark_master: 'local[2]'
+shuffle_partitions: 4
