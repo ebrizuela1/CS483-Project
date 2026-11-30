@@ -119,3 +119,7 @@ The pipeline job runs every stage as a serverless notebook task. EDA (`03b`) run
 A query profile from the pipeline: two table scans, a union, a shuffle on symbol and date, grouping aggregates, and a filter, executed as parallel stages.
 
 ![Spark query profile](figures/dag/spark_process.png)
+
+A query profile over the full FNSPID news table: three parallel scans of all 28.61M rows, grouping aggregates on source and year, ticker, and publisher, shuffles that move rows between workers by key, and two joins that merge the branches. The scans take 89.5% of the time.
+
+![Spark query profile, full news scan](figures/dag/dag_news_scan.png)
