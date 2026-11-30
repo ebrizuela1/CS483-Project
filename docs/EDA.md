@@ -43,6 +43,14 @@ Every table gets null counts, duplicate checks, and summary statistics. Outliers
 - No tagged news before 2009, and 99% of timestamps are midnight and marked unverified, so text is used from the next session open.
 - Large caps have empty news months (AAPL 25, MSFT 27, AMZN 35 from 2020), which limits the universe to stocks covered every month.
 
+Tagged articles grow from 2009 to a peak of about 1.16M in 2019. The external file stops after 2020, so 2021 to 2023 come from the nasdaq file only.
+
+![FNSPID articles with a ticker per year](figures/eda/articles_per_year.png)
+
+Among tickers that ever get news, the share of ticker weeks with at least one article peaks at 0.45 in 2018 and drops to 0.27 in 2021. Most stocks have no news in most weeks, so news features are sparse.
+
+![weekly news coverage](figures/eda/weekly_coverage.png)
+
 ### Market data (daily and minute)
 
 - 0 nulls (apart from 11 first day returns), 0 duplicate symbol days, 0 OHLC violations, 0 duplicate minute timestamps, 0 quarantined rows.
@@ -59,7 +67,7 @@ Every table gets null counts, duplicate checks, and summary statistics. Outliers
 ### Filings
 
 - 7 10-K and 21 10-Q per stock (COST 20, CVX one extra 10-Q/A). 157 of 280 texts hit the 200K character cap, almost every 10-K.
-- Missing financial facts depend on the company (GS has no revenue growth or profit margin, 6 stocks have no liabilities to assets), so liabilities to assets is missing for 50% of feature rows.
+- Missing financial facts depend on the company (GS has no revenue growth or profit margin, 5 stocks have no liabilities to assets), so liabilities to assets is missing for 50% of feature rows.
 - Moves right after a filing are no bigger than on other days.
 
 ### Features and target

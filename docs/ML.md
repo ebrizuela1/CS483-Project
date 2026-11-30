@@ -1,14 +1,12 @@
 # Machine Learning
 
-Team Profitable, Requirement 4. Universe CAT, XOM, WMT, INTC, CVX, KO, COST, MRK, GS, NKE, with SPY as market context.
-
 ## Research Question
 
 Do SEC financial reports and FNSPID news headlines improve forecasts of next session open to close returns beyond daily and intraday market data, and does a cost aware long or cash policy built on them beat cash, equal weight, and momentum?
 
 ### Additional question (4 credit analysis)
 
-Does adding more data make a better predictive model? An analyst usually narrows a decision to a few relevant signals, so extra inputs may add noise instead of information. The nested variants (market, + reports, + news) and the 3 vs 10 stock comparison answer this.
+Does adding more data make a better predictive model? An analyst usually narrows a decision to a few relevant signals, so extra inputs may add noise instead of information. The nested variants (market, + reports, + news) and the 3, 10, and 25 stock runs answer this.
 
 ## Method
 
@@ -29,6 +27,8 @@ We regress `target_return = close[t+1] / open[t+1] - 1` for each stock and sessi
 - Test period scored once with frozen settings.
 
 ### Experimental setup
+
+The main run covers CAT, XOM, WMT, INTC, CVX, KO, COST, MRK, GS, and NKE, with SPY as market context. Each row is one stock on one trading day. The 12,370 rows of the main run are built from 6.6M minute bars, 56.6K headlines (kept from a 15.4M record scan), and 280 filings. The 25 stock run has 30,925 rows from 15.1M minute bars.
 
 | Split | Period | Rows | Use |
 | --- | --- | --- | --- |
@@ -86,22 +86,24 @@ The top features are SPY 1 session return, intraday realized volatility, 1 sessi
 
 ![Feature importance](figures/ml/feature_importance.png)
 
-### 3 stocks vs 10 stocks
+### 3, 10, and 25 stocks, and a second test year
 
-Same code, dates, splits, grid, and costs. The 3 stock run is `fnspid_sip_cat_xom_wmt_2019_full` (CAT, XOM, WMT), experiment `rf_20261126T223510_f1dd9b`.
+Same code, splits, grid, and costs. Only the stock list or the dates change.
 
-| | 3 stocks | 10 stocks |
-| --- | --- | --- |
-| feature rows | 3,711 | 12,370 |
-| test rows | 687 | 2,290 |
-| direction accuracy, market / + reports / + news | 0.483 / 0.515 / 0.498 | 0.488 / 0.492 / 0.490 |
-| always up | 0.495 | 0.513 |
-| direction accuracy standard error | 0.019 | 0.010 |
-| + reports net return | +2.44% (54 trades, Sharpe 0.71) | -0.25% (105 trades) |
-| best strategy | + reports, +2.44% | cash, 0% |
-| equal weight / momentum net | -17.4% / -14.3% | -13.6% / -11.0% |
+| | 3 stocks | 10 stocks | 25 stocks | 10 stocks, test 2022 |
+| --- | --- | --- | --- | --- |
+| run | `fnspid_sip_cat_xom_wmt_2019_full` | `fnspid_sip_10_2019_full` | `fnspid_sip_25_2019b_full` | `fnspid_sip_10_2022test_full` |
+| test period | Jan to Nov 2023 | Jan to Nov 2023 | Jan to Nov 2023 | 2022 |
+| test rows | 687 | 2,290 | 5,725 | 2,500 |
+| direction accuracy, market / + reports / + news | 0.483 / 0.515 / 0.498 | 0.488 / 0.492 / 0.490 | 0.497 / 0.500 / 0.495 | 0.508 / 0.498 / 0.501 |
+| always up | 0.495 | 0.513 | 0.513 | 0.519 |
+| direction accuracy standard error | 0.019 | 0.010 | 0.007 | 0.010 |
+| net return, market / + reports / + news | 0% / +2.44% / 0% | -1.01% / -0.25% / 0% | +1.10% / -0.48% / +1.02% | +1.49% / -2.93% / +2.97% |
+| equal weight / momentum net | -17.4% / -14.3% | -13.6% / -11.0% | -12.0% / -8.0% | -12.6% / +2.3% |
 
-The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
+The 3 stocks are CAT, XOM, and WMT. The 25 stocks are the 10 above plus T, AMD, WFC, GILD, V, OXY, ABBV, PEP, ORCL, UPS, NEE, CMCSA, ADBE, NEM, FDX. The 2022 run trains on 2019, validates on 2020, and calibrates on 2021.
+
+Only the 3 stock run has a model above always up (+ reports, 0.515, on 687 rows). It does not repeat with more stocks or in 2022. The 25 stock profits come from 31 (market) and 47 (+ news) trades in the year.
 
 ![Forecast errors, 3 stocks](figures/ml/forecast_errors_3.png)
 
@@ -112,7 +114,7 @@ The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 - No model forecasts better than predicting zero or beats always up on direction (0.492 at best vs 0.513, about 2 standard errors below).
 - News and filings add no reliable signal over market data.
 - Market features (SPY return, minute bar volatility, recent returns) carry the most information.
-- The 3 stock reports result was small sample noise.
+- The 3 stock reports result does not repeat with 10 or 25 stocks or in 2022.
 - The cost aware policy trades rarely or stays in cash, losing at most 1.0% while equal weight and momentum lose 11 to 14%.
 - Costs decide the outcome. Equal weight earns +8.7% gross and -13.6% net.
 
@@ -127,9 +129,13 @@ The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 
 ![Spark query profile](figures/dag/spark_process.png)
 
+- Spark execution DAG over the full FNSPID news table: three parallel scans of all 28.61M rows, grouping aggregates, shuffles that move rows between workers by key, and two joins. The scans take 89.5% of the time.
+
+![Spark query profile, full news scan](figures/dag/dag_news_scan.png)
+
 ## Limitations
 
-- 10 stocks, 2,290 test rows, one test period, no formal significance test.
+- At most 25 stocks and two test years, no formal significance test.
 - Word list tone scores are 0 for most headlines.
 - Assumed costs, bar based fills, uncalibrated intervals for dependent returns.
 - Universe limited by FNSPID coverage, biased toward large companies.
@@ -140,11 +146,4 @@ Run steps in [run.md](run.md). Notebooks `02_historical_sources` -> `03_multisou
 
 ## Additional analysis and future work
 
-More data did not help here. Adding reports and news left forecast error unchanged, and the 3 stock gain vanished at 10 stocks, so unrelated inputs can dilute a model rather than inform it. Future work is choosing which tickers to train together and filtering which information reaches the model.
-
-1. Embed all collected information (prices, filings, headlines) into one d dimensional vector space.
-2. Use attention to select which pieces of information are relevant for each prediction.
-3. Control the order data is fed in, starting with strict chronological order.
-4. Replace the word list with a transformer model, for example fine tuned like FinBERT.
-
-This pipeline needs GPU or distributed training. Google Colab offers free GPUs for students, which is a reasonable start.
+More data did not help. Adding reports and news left forecast error unchanged, and the 3 stock gain did not repeat at 10 or 25 stocks. The main untested option is a finance trained language model (FinBERT) in place of the word list.

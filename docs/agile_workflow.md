@@ -102,7 +102,7 @@ N/A
 - Shared Databricks setup: CLI, team catalog, full FNSPID ingested to bronze. *(Databricks)*
 - Spark ML checked on serverless, smoke test fixes. *(GitHub)*
 - Project requirements collected from Piazza. *(Piazza)*
-- Pipeline merged into the repository and run on 3 stocks, then 10. *(GitHub, Databricks)*
+- Pipeline merged into the repository and run on 3 stocks, then 10 and 25. *(GitHub, Databricks)*
 - Per member EDA notebooks and write ups. *(GitHub)*
 
 #### Retrospective
@@ -115,7 +115,7 @@ N/A
 
 - We decided who presents what.
 - The multisource pipeline becomes the project baseline, replacing the earlier weekly plan. *(GitHub)*
-- Universe limited to stocks with headlines every month, so CAT, XOM, WMT first, then 10 stocks. *(Databricks)*
+- Universe limited to stocks with headlines every month, so CAT, XOM, WMT first, then 10 and 25 stocks. *(Databricks)*
 
 #### Other notes
 

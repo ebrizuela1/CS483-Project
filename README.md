@@ -101,6 +101,36 @@ FNSPID from Hugging Face, plus the Alpaca, Yahoo Finance, and SEC EDGAR APIs. No
 | `pyproject.toml` / `uv.lock` | project + Databricks extension env (`uv sync`) |
 | `requirements-local.txt` | separate local Spark env for the pipeline and tests (`pip install -r`) |
 
+## Instructors and graders permissions
+
+No Databricks account is needed to grade. Reports, figures, and Spark DAG screenshots are in [docs/](docs/), and every notebook is in [notebooks/](notebooks/) as source.
+
+Read only access to the team workspace (`dbc-537d718c-4921.cloud.databricks.com`) is available on request. Email any team member the address you sign in to Databricks with.
+
+The team member then runs these steps, with `<email>` as your address.
+
+1. Add the user. Run `databricks users create --user-name <email>`, or use settings -> identity and access -> users -> add user.
+2. Grant read only data access in the SQL editor.
+
+   ```sql
+   GRANT USE CATALOG, USE SCHEMA, SELECT, READ VOLUME ON CATALOG dataset TO `<email>`;
+   GRANT USE CATALOG ON CATALOG workspace TO `<email>`;
+   GRANT USE SCHEMA, SELECT, READ VOLUME ON SCHEMA workspace.profitable TO `<email>`;
+   ```
+
+3. Share code and runs with "can view".
+   - git folder `/Workspace/Users/astan27@uic.edu/CS483-Project` -> share
+   - jobs `MAIN_DAG` (pipeline) and `FNSPID_DAG` (full FNSPID) -> permissions
+
+What you can see after that.
+
+| What | Where |
+| --- | --- |
+| tables and schemas | catalog explorer, `dataset` and `workspace.profitable` |
+| raw files, configs, results, figures | `/Volumes/dataset/source_data/project_files/TradingCS483_multisource/` |
+| notebooks | the git folder above |
+| run history and task DAGs | workflows -> jobs -> `MAIN_DAG`, `FNSPID_DAG` |
+
 ## How to run
 
 ### Databricks (team workspace, serverless)
