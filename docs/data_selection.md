@@ -39,7 +39,7 @@ Tagged news: 9.0M rows, 8,552 tickers (3,963 with prices), 2.95M distinct URLs, 
 | `..._daily` | 14,740 | Yahoo | 11 symbols x 1,340 sessions, Aug 2018 to Nov 2023 |
 | `..._minutes` | 6,593,596 | Alpaca | 649 monthly shards, SPY 1.0M, 506K to 702K per stock |
 | `..._news` | 56,594 | FNSPID | kept from a 15.4M record scan, 2,890 (CAT) to 8,915 (INTC) per stock |
-| `..._filings` | 280 | SEC | 7 10-K + 20 or 21 10-Q per stock, text capped at 200K chars |
+| `..._filings` | 280 | SEC | 7 10-K + 21 10-Q per stock (COST 20, CVX + one 10-Q/A), text capped at 200K chars |
 | `..._financial_snapshots` | 7,535 | Yahoo | catalog only, not a model input |
 | `..._features` | 12,370 | derived | 1 row per stock per session, 29 features + target |
 
@@ -89,9 +89,11 @@ Splits: train 5,040 (2019 to 2020), validation 2,510 (2021), calibration 2,500 (
 | external file fully contained in nasdaq file | nasdaq file only |
 | no tagged news before 2009 | window starts 2019 |
 | 99% midnight timestamps, all marked unverified | next session delay |
-| 6,813 duplicate headline hashes (12%) | kept, inflates news counts (noted limitation) |
+| 1,376 true duplicate headlines (2.4%), same stock, day, and text | kept, slightly inflates news counts |
 | empty months for large caps (AAPL 25, MSFT 27, AMZN 35 from 2020) | news check stops the run, universe limited |
 | revenue growth, profit margin, liabilities to assets missing for 11%, 20%, 50% of rows, 157 of 280 filings truncated | training median, missing flags |
+
+Repeated headline text adds 11,082 rows in total. 6,947 are one article tagged to several stocks, which is correct per stock. 4,135 repeat within one stock, mostly recurring titles such as "Guru Fundamental Report for CVX" (64 days) and reposts, and include the 1,376 true duplicates.
 
 Market data clean: 0 nulls, 0 duplicate sessions, 0 OHLC violations, 0 quarantined rows, 99.4% mean minute coverage, 13 of 13,616 sessions under 50%.
 
@@ -100,6 +102,8 @@ Market data clean: 0 nulls, 0 duplicate sessions, 0 OHLC violations, 0 quarantin
 - Tests whether public text adds predictive and economic value on unseen data.
 - A negative result still identifies signals that do not survive costs.
 - Reusable bronze, silver, gold tables, every number traceable to checksummed raw files.
+- Useful to anyone weighing paid news sentiment signals or building a leakage free backtest.
+- Judged against predict zero, always up, cash, equal weight, and 5 day momentum on an untouched 2023 test.
 
 ## Data Preparation
 
@@ -111,7 +115,7 @@ Market data clean: 0 nulls, 0 duplicate sessions, 0 OHLC violations, 0 quarantin
 - **Splits.** Chronological, boundary rows purged.
 - **Missing, scaling, outliers.** Training median fill, no scaling (trees), outliers kept (real moves).
 
-**Challenges.** Paced sequential Alpaca downloads, FNSPID coverage gaps, multiline quoted CSV parsed record by record.
+Main challenges were paced sequential Alpaca downloads, FNSPID coverage gaps, and a multiline quoted CSV that must be parsed record by record.
 
 ## Limitations and Risks
 

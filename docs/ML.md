@@ -8,10 +8,7 @@ Do SEC financial reports and FNSPID news headlines improve forecasts of next ses
 
 ## Method
 
-- **Task.** Regression of `target_return = close[t+1] / open[t+1] - 1` per stock per session, then a long or cash signal.
-- **Model.** `pyspark.ml` `RandomForestRegressor`, pooled across stocks, ticker not an input.
-- **Why random forests.** Nonlinear, robust to outliers and heavy tails, no scaling needed, feature importance for interpretation.
-- **Ablation.** Three variants on identical rows, isolating each source.
+We regress `target_return = close[t+1] / open[t+1] - 1` for each stock and session with a `pyspark.ml` `RandomForestRegressor`, pooled across stocks (ticker is not an input), then turn the forecast into a long or cash signal. Forests handle heavy tailed returns without scaling and give feature importance. Three nested variants (each adds one source to the one before) run on identical rows, so any difference comes from the added source.
 
 | Variant | Features |
 | --- | --- |
@@ -36,17 +33,19 @@ Do SEC financial reports and FNSPID news headlines improve forecasts of next ses
 | calibration | 2022 | 2,500 | 90% empirical residual interval |
 | test | Jan to Nov 2023 | 2,290 | final evaluation |
 
-- **Tree grid.** `numTrees` 40 / `maxDepth` 4, and `numTrees` 80 / `maxDepth` 6.
-- **Policy.** Buy a stock at the next open when predicted return exceeds the round trip break even plus a buffer (0, 10, or 20 bps), sell at that close. Cash is always a candidate. At least 30 validation trades required.
-- **Portfolio.** Fixed `1 / N` capital slots, unused slots in zero interest cash, no shorting, no overnight holding.
-- **Costs.** 5 bps per side, assumed.
+| Setting | Value |
+| --- | --- |
+| tree grid | `numTrees` 40 / `maxDepth` 4, `numTrees` 80 / `maxDepth` 6 |
+| policy | buy at the next open when the forecast beats round trip break even plus 0, 10, or 20 bps, sell at that close, cash always a candidate, at least 30 validation trades |
+| portfolio | fixed `1 / N` slots, unused slots in zero interest cash, no shorting, no overnight holding |
+| costs | 5 bps per side, assumed |
 
 ### Evaluation metrics
 
-- **Forecast.** MAE, RMSE (decimal returns, 0.01 = 100 bps), direction accuracy, test interval coverage.
-- **References.** Predict zero, training mean, always up.
-- **Portfolio.** Net return, annualized volatility, Sharpe (zero cash rate), max drawdown, trades.
-- **Portfolio references.** Cash, equal weight intraday, 5 day momentum (`return_5 > 0`).
+| | Metrics | References |
+| --- | --- | --- |
+| forecast | MAE, RMSE (decimal returns, 0.01 = 100 bps), direction accuracy, interval coverage | predict zero, training mean, always up |
+| portfolio | net return, annualized volatility, Sharpe (zero cash rate), max drawdown, trades | cash, equal weight intraday, 5 day momentum (`return_5 > 0`) |
 
 ## Results
 
@@ -58,7 +57,7 @@ Run `fnspid_sip_10_2019_full`, experiment `rf_20261130T030515_831d4b`.
 | --- | --- | --- | --- | --- | --- |
 | market | 0.00944 | 0.01276 | 0.488 | 0.952 | trade, threshold 0.10% |
 | + reports | 0.00944 | 0.01275 | 0.492 | 0.955 | trade, threshold 0.10% |
-| + reports + news | 0.00943 | 0.01274 | 0.490 | 0.953 | cash |
+| + news | 0.00943 | 0.01274 | 0.490 | 0.953 | cash |
 | predict zero | 0.00938 | 0.01267 | 0.487 | | |
 | training mean | 0.00938 | 0.01267 | 0.513 | | |
 | always up | | | 0.513 | | |
@@ -79,7 +78,7 @@ Run `fnspid_sip_10_2019_full`, experiment `rf_20261130T030515_831d4b`.
 
 ### Feature importance (full model)
 
-Top features: SPY 1 session return, intraday realized volatility, 1 session return, 20 session volatility, session return. Best report feature is report age (7th), best news feature is log words (14th).
+The top features are SPY 1 session return, intraday realized volatility, 1 session return, 20 session volatility, and session return. Best report feature is report age (7th), best news feature is log words (14th).
 
 ![Feature importance](figures/ml/feature_importance.png)
 
@@ -104,7 +103,7 @@ The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 
 - No model forecasts better than predicting zero or beats always up on direction (0.492 at best vs 0.513, about 2 standard errors below).
 - News and filings add no reliable signal over market data.
-- Market features carry the most information: SPY return, minute bar volatility, recent returns.
+- Market features (SPY return, minute bar volatility, recent returns) carry the most information.
 - The 3 stock reports result was small sample noise.
 - The cost aware policy trades rarely or stays in cash, losing at most 1.0% while equal weight and momentum lose 11 to 14%.
 - Costs decide the outcome. Equal weight earns +8.7% gross and -13.6% net.
@@ -112,7 +111,11 @@ The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 ## Spark Execution
 
 - Features, imputation, forest training, and backtest run as Spark jobs on Databricks serverless.
-- DAG screenshot: [pending, query profile of `03_multisource_features` and `04_model_comparison`]
+- Pipeline as a Databricks job (`MAIN_DAG`), one serverless notebook task per stage.
+
+![Pipeline job DAG](figures/dag_pipeline_job.png)
+
+- Spark execution DAG: [pending, query profile of `04_model_comparison`]
 
 ## Limitations
 

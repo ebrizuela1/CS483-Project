@@ -21,12 +21,12 @@ Do SEC financial reports and FNSPID news headlines improve forecasts of next ses
 
 ### Necessary Data
 
-- **Text.** FNSPID news headlines and SEC filings
-- **Numerical.** FNSPID daily prices, Yahoo Finance daily bars, Alpaca minute bars
+- Text: FNSPID news headlines, SEC 10-K and 10-Q filings
+- Numerical: Yahoo Finance daily bars, Alpaca minute bars, SEC company facts, FNSPID daily prices (profiling only)
 
 ### How
 
-Data comes from public datasets or is scraped from relevant websites.
+FNSPID from Hugging Face, plus the Alpaca, Yahoo Finance, and SEC EDGAR APIs. Nothing is scraped.
 
 ### Where
 
@@ -35,7 +35,7 @@ Data comes from public datasets or is scraped from relevant websites.
 | FNSPID ([GitHub](https://github.com/Zdong104/FNSPID_Financial_News_Dataset), [Hugging Face](https://huggingface.co/datasets/Zihan1004/FNSPID), [arXiv](https://arxiv.org/abs/2402.06698)) | daily prices (5,231 tickers, 1962 to 2023), news (tagged from 2009) |
 | [Alpaca Market Data API](https://docs.alpaca.markets/docs/historical-stock-data-1) | minute bars, needs API keys |
 | [Yahoo Finance via yfinance](https://github.com/ranaroussi/yfinance) | daily bars, no key |
-| [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | Filings, earnings releases, and footnotes |
+| [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | 10-K and 10-Q text, company facts (revenue, income, liabilities) |
 
 ## Data Mining Task
 
@@ -43,8 +43,8 @@ Data comes from public datasets or is scraped from relevant websites.
 
 - Spark ETL into bronze, silver, gold Delta tables: exchange calendar alignment, validation, quarantine, exact dedup
 - Minute bars aggregated to daily features (realized volatility, up minute share, last hour volume, coverage)
-- Price features: past returns, volatility, RSI, trend slope, SPY context
-- Text features: FNSPID headline counts (1 and 7 day), word list tone, negative share, plus SEC report tone, length, age
+- Price features: returns over 1, 5, 20 sessions, 20 session volatility, relative volume, daily range, SPY returns
+- Text features: FNSPID headline counts (1 and 7 day), word list tone, negative share, plus SEC report tone, length, age, revenue growth, profit margin, liabilities to assets
 - `pyspark.ml` random forest regression, three variants (market, + reports, + news), tree settings chosen by validation RMSE
 - Evaluation: MAE, RMSE, direction accuracy vs always up, interval coverage, backtest after 5 bps per side vs cash, equal weight, 5 day momentum
 

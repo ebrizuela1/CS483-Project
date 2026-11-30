@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from pyspark.sql import Window
 from pyspark.sql import functions as F
 
-RUN = "fnspid_sip_cat_xom_wmt_2019_full"
+RUN = "fnspid_sip_10_2019_full"
 T = f"dataset.{{}}.{RUN}_{{}}"
 FIG = f"/Volumes/dataset/source_data/project_files/TradingCS483_multisource/{RUN}/eda"
 os.makedirs(FIG, exist_ok=True)
