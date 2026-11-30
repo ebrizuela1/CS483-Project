@@ -3,72 +3,48 @@
 # [tool.databricks.environment]
 # environment_version = "6"
 # ///
-# daily feature table for CAT, WMT, XOM: the team's market and news features plus text embeddings and filing fundamentals
-# point in time rule: a row's features only use news and filings whose available_at is at or before that row's cutoff
+# DBTITLE 1,imports
+# text embedding extension of the baseline feature table
+# input: the baseline gold table written by 03_multisource_features (same rows, splits, market, report, news features)
+# adds: word2vec embeddings of the headlines that became public since the previous cutoff, and of the latest report's text
+# point in time rule: a row only uses headlines and reports whose available_at is at or before that row's cutoff
 from pyspark.ml.feature import RegexTokenizer, StopWordsRemover, Word2Vec
 from pyspark.ml.functions import vector_to_array
 from pyspark.sql import Window
 from pyspark.sql import functions as F
 
-from signal_config import (
-    CLEANED_DB, EMB_DIM, OUT_DB, PREFIX, SOURCE_DB, SPLIT_TRAIN_END, TICKERS, get_spark,
-)
+from signal_config import EMB_DIM, bronze, get_spark, gold
 
 spark = get_spark()
 
+base = spark.table(gold("features"))
+tickers = [r["symbol"] for r in base.select("symbol").distinct().orderBy("symbol").collect()]
+print("baseline table", gold("features"), "tickers", tickers)
+base.groupBy("split").agg(F.count("*").alias("rows"), F.min("date").alias("first"), F.max("date").alias("last")).orderBy("first").show()
 
-def src(name):
-    return spark.table(f"{SOURCE_DB}.{PREFIX}_{name}")
-
-
-def cleaned(name):
-    return spark.table(f"{CLEANED_DB}.{PREFIX}_{name}")
-
-
-# COMMAND ----------
-
-# base rows: one per ticker per trading day, with the team's target and cutoff
-market = cleaned("market_features").filter(F.col("symbol").isin(TICKERS))
-for t in TICKERS:
-    market = market.withColumn(f"is_{t}", (F.col("symbol") == t).cast("double"))
-news_feats = cleaned("news_features").drop("news_latest_available_at")
-base = market.join(news_feats, ["symbol", "date"], "left")
 # news since the previous trading day's cutoff is what is new for this row, weekends roll into Monday
 keys = base.select("symbol", "date", "cutoff").withColumn(
     "prev_cutoff",
     F.coalesce(F.lag("cutoff").over(Window.partitionBy("symbol").orderBy("date")), F.col("cutoff") - F.expr("INTERVAL 1 DAY")),
 )
-
-# check the team's news features respect the cutoff, a violation here would leak the future into training
-leaks = cleaned("news_features").join(market.select("symbol", "date", "cutoff"), ["symbol", "date"]).filter(
-    F.col("news_latest_available_at") > F.col("cutoff")
-).count()
-print("news_features rows newer than their cutoff:", leaks)
+# word2vec is fit only on text public before the validation split starts
+fit_cutoff = base.filter(F.col("split") == "validation").agg(F.min("cutoff")).first()[0]
+print("word2vec fit on text available before", fit_cutoff)
 
 # COMMAND ----------
 
-# text: news headline plus summary, and filing text truncated to 20k chars, one shared word2vec model
+# headlines only, same as the baseline (FNSPID article bodies and generated summaries are not model inputs)
 news = (
-    src("news")
-    .select(
-        F.explode("symbols").alias("symbol"),
-        "content_hash",
-        F.col("available_at").cast("timestamp").alias("available_at"),
-        F.concat_ws(" ", "headline", "summary").alias("text"),
-    )
-    .filter(F.col("symbol").isin(TICKERS))
-    .dropDuplicates(["symbol", "content_hash"])
+    spark.table(bronze("news"))
+    .withColumn("symbol", F.explode("symbols"))
+    .filter(F.col("symbol").isin(tickers))
+    .select("symbol", "article_id", F.col("available_at").cast("timestamp").alias("available_at"), F.col("headline").alias("text"))
+    .dropDuplicates(["symbol", "article_id"])
 )
-filings = src("filings").select(
-    "symbol",
-    "form",
-    F.col("available_at").cast("timestamp").alias("available_at"),
-    F.substring("text", 1, 20000).alias("text"),
-    F.col("tone").alias("filing_tone"),
-    "revenue_growth",
-    "profit_margin",
-    "liabilities_to_assets",
-).filter(F.col("symbol").isin(TICKERS))
+# 10-K and 10-Q text, the baseline keeps the first 200k characters, the embedding reads the first 20k
+reports = spark.table(bronze("filings")).filter(F.col("symbol").isin(tickers)).select(
+    "symbol", F.col("available_at").cast("timestamp").alias("available_at"), F.substring("text", 1, 20000).alias("text")
+)
 
 tok = RegexTokenizer(inputCol="text", outputCol="raw_tokens", pattern=r"[^a-z]+", minTokenLength=2)
 stop = StopWordsRemover(inputCol="raw_tokens", outputCol="tokens")
@@ -78,11 +54,10 @@ def tokens(df):
     return stop.transform(tok.transform(df.fillna("", ["text"])))
 
 
-news_tok, filing_tok = tokens(news), tokens(filings)
-# fit only on text public before the validation year, so later language never shapes the vectors
-corpus = news_tok.select("tokens", "available_at").unionByName(filing_tok.select("tokens", "available_at"))
+news_tok, report_tok = tokens(news), tokens(reports)
+corpus = news_tok.select("tokens", "available_at").unionByName(report_tok.select("tokens", "available_at"))
 w2v = Word2Vec(vectorSize=EMB_DIM, minCount=5, windowSize=5, maxIter=3, seed=42, inputCol="tokens", outputCol="emb")
-w2v_model = w2v.fit(corpus.filter(F.col("available_at") < F.lit(SPLIT_TRAIN_END).cast("timestamp")))
+w2v_model = w2v.fit(corpus.filter(F.col("available_at") < F.lit(fit_cutoff)))
 
 
 def embed(df):
@@ -91,53 +66,43 @@ def embed(df):
 
 # COMMAND ----------
 
-# news embedding: mean vector of the articles that became public since the previous cutoff
 news_emb = (
     keys.join(embed(news_tok).select("symbol", "available_at", "emb"), "symbol")
     .filter((F.col("available_at") <= F.col("cutoff")) & (F.col("available_at") > F.col("prev_cutoff")))
     .groupBy("symbol", "date")
     .agg(*[F.avg(F.col("emb")[i]).alias(f"news_emb_{i}") for i in range(EMB_DIM)])
 )
-
-# filings: the latest filing public at the cutoff carries its fundamentals and text embedding until the next one
-asof = keys.drop("prev_cutoff").join(embed(filing_tok).drop("text", "raw_tokens", "tokens"), "symbol").filter(
-    F.col("available_at") <= F.col("cutoff")
+# the latest report public at the cutoff, carried until the next one
+report_emb = (
+    keys.drop("prev_cutoff")
+    .join(embed(report_tok).select("symbol", "available_at", "emb"), "symbol")
+    .filter(F.col("available_at") <= F.col("cutoff"))
+    .groupBy("symbol", "date")
+    .agg(*[F.max_by(F.col("emb")[i], "available_at").alias(f"report_emb_{i}") for i in range(EMB_DIM)])
 )
-latest = asof.groupBy("symbol", "date", "cutoff").agg(
-    F.max("available_at").alias("last_filing_at"),
-    *[F.max_by(c, "available_at").alias(c) for c in ["filing_tone", "revenue_growth", "profit_margin", "liabilities_to_assets"]],
-    *[F.max_by(F.col("emb")[i], "available_at").alias(f"filing_emb_{i}") for i in range(EMB_DIM)],
-    F.sum(((F.col("form") == "8-K") & (F.col("available_at") > F.col("cutoff") - F.expr("INTERVAL 30 DAYS"))).cast("int")).alias("n_8k_30d"),
-).drop("cutoff")
 
-# COMMAND ----------
-
+emb_cols = [f"news_emb_{i}" for i in range(EMB_DIM)] + [f"report_emb_{i}" for i in range(EMB_DIM)]
 features = (
     base.join(news_emb, ["symbol", "date"], "left")
-    .join(latest, ["symbol", "date"], "left")
-    .withColumn("days_since_filing", F.datediff(F.col("cutoff"), F.col("last_filing_at")))
-    .withColumn("filing_recent", (F.col("days_since_filing") <= 5).cast("double"))
-    .fillna(999, ["days_since_filing"])
-    .drop("last_filing_at")
-    .filter(F.col("target_return").isNotNull())
-    # buy label: the next period's return is positive, trading costs are charged in the backtest when the position changes
+    .join(report_emb, ["symbol", "date"], "left")
+    .fillna(0.0, emb_cols)  # no new headline or no report yet, news_count_1d and report_missing say so
     .withColumn("label", (F.col("target_return") > 0).cast("double"))
-    .fillna(0.0)  # no news or no filing yet, the counts and days_since_filing tell the model a zero means missing
 )
-features.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(f"{OUT_DB}.signal_features_daily")
+features.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(gold("signal_features"))
 
 # COMMAND ----------
 
-f = spark.table(f"{OUT_DB}.signal_features_daily")
-f.groupBy("symbol", F.year("date").alias("year")).agg(
+f = spark.table(gold("signal_features"))
+print("rows", f.count(), "same as baseline:", f.count() == base.count())
+f.groupBy("split", "symbol").agg(
     F.count("*").alias("rows"),
-    F.round(F.avg((F.col("news_count_1d") > 0).cast("int")), 2).alias("news_days"),
+    F.round(F.avg((F.col("news_emb_0") != 0).cast("int")), 2).alias("days_with_new_headlines"),
+    F.round(F.avg((F.col("report_emb_0") != 0).cast("int")), 2).alias("days_with_report"),
     F.round(F.avg("label"), 3).alias("up_rate"),
-    F.round(F.avg((F.col("days_since_filing") < 999).cast("int")), 2).alias("has_filing"),
-).orderBy("symbol", "year").show(30)
-# target_return should match the next row's return_1 if the team defines it as next day close to close
-nxt = f.selectExpr("symbol", "date AS prev_date", "return_1 AS next_return_1")
-chk = f.join(nxt, (f.symbol == nxt.symbol) & (f.next_date == nxt.prev_date)).select(
-    F.corr("target_return", "next_return_1").alias("corr")
-).first()
-print("corr(target_return, next day's return_1):", chk["corr"])
+).orderBy("split", "symbol").show(40)
+for word in ["beat", "miss", "earnings"]:
+    try:
+        print(f"words closest to '{word}' in the embedding")
+        w2v_model.findSynonyms(word, 6).show()
+    except Exception:  # the word is rarer than minCount in these headlines
+        print("  not in vocabulary")

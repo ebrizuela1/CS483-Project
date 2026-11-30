@@ -1,22 +1,45 @@
+"""settings for the signal pipeline, an extension of the team baseline (notebooks 02 to 05)"""
 import os
 
-CATALOG = "workspace"
-SCHEMA = "profitable"
-VOLUME = "raw"
-# env overrides let the notebooks run against a local spark connect server for tests
-DB = os.environ.get("PROFITABLE_DB", f"{CATALOG}.{SCHEMA}")
-RAW_DIR = os.environ.get("PROFITABLE_RAW_DIR", f"/Volumes/{CATALOG}/{SCHEMA}/{VOLUME}")
-FIG_DIR = f"{RAW_DIR}/figures"
+# the baseline run to extend. for the 10 stock run set DATASET_ID to its dataset id, for example
+# "fnspid_sip_10_2019_full", and BASELINE_RUN_ID to the run id its 04_model_comparison printed
+CATALOG = os.environ.get("PROFITABLE_CATALOG", "dataset")
+BRONZE = os.environ.get("PROFITABLE_BRONZE", "source_data")
+GOLD = os.environ.get("PROFITABLE_GOLD", "features_and_predictions")
+DATASET_ID = os.environ.get("PROFITABLE_DATASET_ID", "fnspid_sip_cat_xom_wmt_2019_full")
+BASELINE_RUN_ID = os.environ.get("PROFITABLE_BASELINE_RUN_ID", "rf_20261126T223510_f1dd9b")
 
-# train on weeks up to TRAIN_END, tune on VAL, report on TEST, all calendar years
-START_YEAR = 2010  # first full year of news, see 02_eda
-TRAIN_END = 2018
-VAL_END = 2020
-TEST_END = 2023
-COST_BPS = 10  # per side
 
-# SEC asks every client to send a contact in the user agent, requests without one get 403
-SEC_UA = os.environ.get("SEC_UA", "Profitable CS483 dillonfp@uic.edu")
+def bronze(name):
+    return f"{CATALOG}.{BRONZE}.{DATASET_ID}_{name}"
+
+
+def gold(name):
+    return f"{CATALOG}.{GOLD}.{DATASET_ID}_{name}"
+
+
+# trading rules copied from the baseline 04_model_comparison so both pipelines are scored the same way
+COST_BPS_PER_SIDE = 5.0
+MIN_TRADES = 30  # a validation threshold needs this many trades to beat the cash option
+EMB_DIM = 8  # small, the training split has under 2000 rows
+
+# feature groups, the first three are the baseline's exactly
+MARKET_FEATURES = [
+    "return_1", "return_5", "return_20", "volatility_20", "relative_volume_20", "session_return", "daily_range",
+    "benchmark_return_1", "benchmark_return_5", "intraday_rv", "intraday_up_fraction", "last_hour_volume_share",
+    "minute_coverage", "intraday_missing",
+]
+REPORT_FEATURES = [
+    "report_age_days", "report_tone", "report_log_words", "revenue_growth", "profit_margin", "liabilities_to_assets",
+    "report_missing", "revenue_growth_missing", "profit_margin_missing", "liabilities_to_assets_missing",
+]
+NEWS_FEATURES = ["news_count_1d", "news_count_7d", "news_mean_tone", "news_negative_fraction", "news_log_words"]
+EMBEDDING_FEATURES = [f"news_emb_{i}" for i in range(EMB_DIM)] + [f"report_emb_{i}" for i in range(EMB_DIM)]
+FEATURE_SETS = {
+    "market": MARKET_FEATURES,
+    "market_reports_news": MARKET_FEATURES + REPORT_FEATURES + NEWS_FEATURES,
+    "plus_embeddings": MARKET_FEATURES + REPORT_FEATURES + NEWS_FEATURES + EMBEDDING_FEATURES,
+}
 
 
 def get_spark():
@@ -28,27 +51,3 @@ def get_spark():
 
     return DatabricksSession.builder.getOrCreate()
 
-# daily signal pipeline on the team's CAT/XOM/WMT tables, see docs/ML.md
-SOURCE_DB = os.environ.get("PROFITABLE_SOURCE_DB", "dataset.source_data")
-CLEANED_DB = os.environ.get("PROFITABLE_CLEANED_DB", "dataset.cleaned_data")
-OUT_DB = os.environ.get("PROFITABLE_OUT_DB", "dataset.features_and_predictions")
-PREFIX = "fnspid_sip_cat_xom_wmt_2019_full"
-TICKERS = ["CAT", "WMT", "XOM"]
-BENCHMARK = "SPY"
-# train through 2021, tune on 2022, test on 2023
-SPLIT_TRAIN_END = "2022-01-01"
-SPLIT_VAL_END = "2023-01-01"
-EMB_DIM = 8  # about 2500 training rows, so the text embedding stays small
-MARKET_FEATURES = [
-    "return_1", "return_5", "return_20", "volatility_20", "relative_volume_20", "session_return", "daily_range",
-    "benchmark_return_1", "benchmark_return_5", "intraday_rv", "intraday_up_fraction", "last_hour_volume_share",
-    "intraday_missing", "is_CAT", "is_WMT", "is_XOM",
-]
-NEWS_FEATURES = [
-    "news_count_7d", "news_count_1d", "news_mean_tone", "news_negative_fraction", "news_log_words",
-    *[f"news_emb_{i}" for i in range(EMB_DIM)],
-]
-FILING_FEATURES = [
-    "days_since_filing", "filing_recent", "filing_tone", "revenue_growth", "profit_margin", "liabilities_to_assets",
-    "n_8k_30d", *[f"filing_emb_{i}" for i in range(EMB_DIM)],
-]
