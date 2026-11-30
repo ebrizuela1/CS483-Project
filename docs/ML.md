@@ -6,7 +6,7 @@ Team Profitable, Requirement 4. Universe CAT, XOM, WMT, INTC, CVX, KO, COST, MRK
 
 Do SEC financial reports and FNSPID news headlines improve forecasts of next session open to close returns beyond daily and intraday market data, and does a cost aware long or cash policy built on them beat cash, equal weight, and momentum?
 
-**Additional question:** Does introducing more data result in a better predictive model?
+**Additional question:** Does introducing more data result in a better predictive model? This question is crucial because basing off how human think of analyzing financial data, we only need to focus at some specific, relevant information to make decision.
 
 ## Method
 
@@ -134,3 +134,16 @@ The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 ## Reproduce
 
 Run steps in [run.md](run.md). Notebooks `02_historical_sources` -> `03_multisource_features` -> `04_model_comparison` -> `05_results_and_figures`.
+
+## **Additional finding/analysis and future work:**
+
+Introducing additional modality/data to a model might be detrimental as unrelated information might confuse the model. Additional work might be on how to determine which stock tickers should be trained together and how should we filter relevant information to feed into the model.
+
+This will require more advanced techniques.
+
+1. We need to come up with a model that mapped all collected information into a vector space in d-dimensional space.
+2. Then, we need to use attention to query which piece of information is relevant to the training.
+3. Another factor to consider is the order of feeding data into the model. We need to think carefully on the order data. We can try chronological order.
+4. A more advanced model need to me implemented, maybe using Transformers or fine-tuning on it similar to how FinBERT was trained.
+
+Given the proposed pipeline, we might need GPU/distributed computing to accomplish this. Google Colab offer free GPU computation for student, so it is a good start.
