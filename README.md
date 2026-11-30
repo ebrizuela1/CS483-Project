@@ -11,7 +11,7 @@ Team: **Profitable**
 
 ## Problem and Goal
 
-Predict the next session open to close return of each stock from information available at the previous close, then turn the forecast into a long or cash signal and test it after transaction costs. Universe is CAT, XOM, and WMT with SPY as market context, January 2019 to November 2023. Price claims are easy to overfit, so the design uses chronological splits, an untouched test period, and baselines that a useful model must beat.
+Predict the next session open to close return of each stock from information available at the previous close, then turn the forecast into a long or cash signal and test it after transaction costs. Universe is CAT, XOM, WMT, INTC, CVX, KO, COST, MRK, GS, and NKE with SPY as market context, January 2019 to November 2023. Price claims are easy to overfit, so the design uses chronological splits, an untouched test period, and baselines that a useful model must beat.
 
 ### Research Question
 

@@ -1,6 +1,6 @@
 # Data Selection
 
-Team Profitable, Requirement 1. Pipeline counts from run `fnspid_sip_cat_xom_wmt_2019_full` (CAT, XOM, WMT, SPY as context).
+Team Profitable, Requirement 1. Pipeline counts from run `fnspid_sip_10_2019_full` (CAT, XOM, WMT, INTC, CVX, KO, COST, MRK, GS, NKE, SPY as context).
 
 ## Project Goal
 
@@ -36,14 +36,14 @@ Tagged news: 9.0M rows, 8,552 tickers (3,963 with prices), 2.95M distinct URLs, 
 
 | Table | Records | Source | Notes |
 | --- | --- | --- | --- |
-| `..._daily` | 5,360 | Yahoo | 4 symbols x 1,340 sessions, Aug 2018 to Nov 2023 |
-| `..._minutes` | 2,703,216 | Alpaca | 36.6 MB, SPY 1.0M, XOM 632K, WMT 546K, CAT 517K |
-| `..._news` | 18,558 | FNSPID | kept from a 15.4M record scan |
-| `..._filings` | 84 | SEC | 7 10-K + 21 10-Q per stock, text capped at 200K chars |
-| `..._financial_snapshots` | 2,161 | Yahoo | catalog only, not a model input |
-| `..._features` | 3,711 | derived | 1 row per stock per session, 29 features + target |
+| `..._daily` | 14,740 | Yahoo | 11 symbols x 1,340 sessions, Aug 2018 to Nov 2023 |
+| `..._minutes` | 6,593,596 | Alpaca | 649 monthly shards, SPY 1.0M, 506K to 702K per stock |
+| `..._news` | 56,594 | FNSPID | kept from a 15.4M record scan, 2,890 (CAT) to 8,915 (INTC) per stock |
+| `..._filings` | 280 | SEC | 7 10-K + 20 or 21 10-Q per stock, text capped at 200K chars |
+| `..._financial_snapshots` | 7,535 | Yahoo | catalog only, not a model input |
+| `..._features` | 12,370 | derived | 1 row per stock per session, 29 features + target |
 
-Splits: train 1,512 (2019 to 2020), validation 753 (2021), calibration 750 (2022), test 687 (Jan to Nov 2023), 9 purged.
+Splits: train 5,040 (2019 to 2020), validation 2,510 (2021), calibration 2,500 (2022), test 2,290 (Jan to Nov 2023), 30 purged.
 
 ### Schema
 
@@ -64,9 +64,9 @@ Splits: train 1,512 (2019 to 2020), validation 753 (2021), calibration 750 (2022
 
 ### Volume
 
-- 30 GB raw FNSPID, 28.6M news rows, 20.2M price rows, 15.4M record scan, 2.7M minute bars.
+- 30 GB raw FNSPID, 28.6M news rows, 20.2M price rows, 15.4M record scan, 6.6M minute bars.
 - Spark on Databricks serverless reads, dedups, and aggregates in parallel. FNSPID cached and read once.
-- Model table is small (3,711 rows). Volume sits in ingestion, profiling, and minute aggregation.
+- Model table is small (12,370 rows). Volume sits in ingestion, profiling, and minute aggregation.
 
 ### Velocity
 
@@ -89,11 +89,11 @@ Splits: train 1,512 (2019 to 2020), validation 753 (2021), calibration 750 (2022
 | external file fully contained in nasdaq file | nasdaq file only |
 | no tagged news before 2009 | window starts 2019 |
 | 99% midnight timestamps, all marked unverified | next session delay |
-| 1,131 duplicate headline hashes (6%) | kept, slightly inflates news counts (noted limitation) |
+| 6,813 duplicate headline hashes (12%) | kept, inflates news counts (noted limitation) |
 | empty months for large caps (AAPL 25, MSFT 27, AMZN 35 from 2020) | news check stops the run, universe limited |
-| profit margin, liabilities to assets missing for 1/3 of rows, 41 truncated filings | training median, missing flags |
+| revenue growth, profit margin, liabilities to assets missing for 11%, 20%, 50% of rows, 157 of 280 filings truncated | training median, missing flags |
 
-Market data clean: 0 nulls, 0 duplicate sessions, 0 OHLC violations, 0 quarantined rows, 99.6% minute coverage.
+Market data clean: 0 nulls, 0 duplicate sessions, 0 OHLC violations, 0 quarantined rows, 99.4% mean minute coverage, 13 of 13,616 sessions under 50%.
 
 ### Value
 
