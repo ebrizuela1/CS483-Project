@@ -1,12 +1,12 @@
 # Databricks notebook source
+# profiles the full fnspid tables in workspace.profitable (volume, duplicates, untagged rows, timestamps, coverage). pipeline eda is 03b_pipeline_eda.py
 import os
 
 import matplotlib.pyplot as plt
 from pyspark.sql import functions as F
 
-from config import DB, RAW_DIR, get_spark
-
-spark = get_spark()
+DB = "workspace.profitable"
+RAW_DIR = "/Volumes/workspace/profitable/raw"
 FIG = f"{RAW_DIR}/figures"
 os.makedirs(FIG, exist_ok=True)
 prices = spark.table(f"{DB}.prices_raw").withColumn("d", F.to_date("date"))

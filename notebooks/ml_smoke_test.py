@@ -7,10 +7,6 @@ from pyspark.ml.feature import VectorAssembler
 from pyspark.ml.regression import GBTRegressor, LinearRegression
 from pyspark.sql import functions as F
 
-from config import get_spark
-
-spark = get_spark()
-
 # y is linear in x1 and x2 plus noise, x3 is pure noise, so a working fit beats chance clearly
 df = (
     spark.range(2000)

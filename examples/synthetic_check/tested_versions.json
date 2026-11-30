@@ -1,0 +1,12 @@
+{
+  "pyspark": "4.0.1",
+  "yfinance": "0.2.66",
+  "exchange-calendars": "4.13.3",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "PyYAML": "6.0.3",
+  "requests": "2.34.2",
+  "pytest": "9.2.0",
+  "py4j": "0.10.9.9",
+  "python": "3.12.14"
+}

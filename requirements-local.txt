@@ -1,0 +1,6 @@
+# Plain local Spark environment for the tradingcs483 pipeline and tests (not the Databricks .venv):
+#   python3.12 -m venv .venv-local && source .venv-local/bin/activate
+#   pip install -r requirements-local.txt
+-e .[dev]
+pyspark==4.0.1
+yfinance==1.8.0

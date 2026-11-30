@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Spark started",
+    "parallel range",
+    "partitioned Parquet write",
+    "Parquet read",
+    "row count and sum assertions"
+  ],
+  "expected_sum_id": 49995000,
+  "input_rows": 10000,
+  "master": "local[2]",
+  "output_rows": 10000,
+  "python_version": "3.12.14",
+  "run_at_utc": "2026-11-15T02:33:39.286211+00:00",
+  "scope": "This one environment only; does not verify other team members or instructor access.",
+  "spark_version": "4.0.1",
+  "status": "PASS",
+  "sum_id": 49995000
+}
