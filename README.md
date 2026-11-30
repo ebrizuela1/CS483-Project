@@ -24,6 +24,7 @@ Every requirement and where it lives: [docs/requirements_checklist.md](docs/requ
 | Requirement | Document |
 | --- | --- |
 | 1. data selection | [docs/data_selection.md](docs/data_selection.md) |
+| 2. agile workflow | [docs/agile_workflow.md](docs/agile_workflow.md), [GitHub Projects](https://github.com/users/ebrizuela1/projects/2) |
 | 3. EDA and cleaning | [docs/EDA.md](docs/EDA.md), per teammate in [docs/eda/](docs/eda/) |
 | 4. machine learning | [docs/ML.md](docs/ML.md) |
 
@@ -73,6 +74,7 @@ FNSPID from Hugging Face, plus the Alpaca, Yahoo Finance, and SEC EDGAR APIs. No
 
 - **Model.** Kanban (Agile) with one task board (Backlog, Ready, In progress, In review, Done)
 - **Board.** GitHub Projects, linked to this repo
+- **Sprint log.** [docs/agile_workflow.md](docs/agile_workflow.md)
 - **Check in.** Once a week
 - **Code.** Work on branches and merge to `main` through pull requests
 
@@ -90,8 +92,9 @@ FNSPID from Hugging Face, plus the Alpaca, Yahoo Finance, and SEC EDGAR APIs. No
 | `docs/data_selection.md`, `docs/EDA.md`, `docs/ML.md` | required reports |
 | `docs/eda/` | per teammate EDA write ups |
 | `docs/figures/` | EDA and ML figures, job and query DAGs |
+| `docs/agile_workflow.md` | sprint log, stand-ups, retrospectives, decisions |
 | `docs/requirements_checklist.md`, `docs/run.md`, `docs/databricks-setup.md` | requirement map, run steps, CLI setup |
-| `docs/project/`, `Proj-Requirements.pdf` | course proposal and requirements |
+| `docs/project/` | course proposal and requirements (`Proj-Requirements.pdf`) |
 | `databricks.yml` | Databricks bundle config for the VS Code extension |
 | `examples/synthetic_check/` | outputs of an end-to-end synthetic run |
 | `Dockerfile`, `compose.yaml`, `.env.example` | local Jupyter + Spark container |
