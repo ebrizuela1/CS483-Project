@@ -9,6 +9,7 @@
 # needs spark ml, so run with databricks environment version 4 or later (not default serverless)
 import os
 import time
+import warnings
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -26,8 +27,10 @@ TABLE_SWEEP = [1, 2, 5, 10]
 RECALL_SYMBOL = "CAT"  # brute force ground truth is computed on one ticker
 SEED = 483
 os.makedirs(OUT, exist_ok=True)
+# the global row_number below is intentional (one time ordered id over ~57k headlines); silence its repeated notice
+warnings.filterwarnings("ignore", message=".*No Partition Defined for Window operation.*")
 
-report = [f"# headline dedup (minhash lsh), run `{RUN}`\n"]
+report =[f"# headline dedup (minhash lsh), run `{RUN}`\n"]
 
 
 def note(text):
