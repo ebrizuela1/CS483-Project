@@ -2,6 +2,8 @@
 # near duplicate headline detection with minhash lsh (requirement 4, extra method)
 # data question: how much fnspid headline volume is the same story reworded or republished,
 # and how much does that inflate the news count features?
+# methods: minhash lsh similarity join (pyspark.ml) + connected components / degree centrality on the
+# headline similarity graph. 07_dedup_news_variant uses the saved pairs to retrain the news model.
 # read only: reads the run news table, writes only to the run dedup/ folder.
 # does not touch features, model, or backtest outputs, so reported results are unchanged.
 # needs spark ml, so run with databricks environment version 4 or later (not default serverless)
@@ -49,9 +51,9 @@ def save(name):
 # COMMAND ----------
 # 1. shingles: lowercase word tokens plus word bigrams, as a set per headline.
 # bigrams keep word order, unigrams keep short headlines comparable.
-news = spark.table(NEWS).select("headline", "symbols", "publication_date", "content_hash").filter(F.col("headline").isNotNull())
+news = spark.table(NEWS).select("article_id", "headline", "symbols", "publication_date", "available_at", "content_hash").filter(F.col("headline").isNotNull())
 # deterministic id, ordered by time so the smallest id in a cluster is the earliest headline
-news = news.withColumn("id", F.row_number().over(Window.orderBy("publication_date", "headline")))
+news = news.withColumn("id", F.row_number().over(Window.orderBy("available_at", "publication_date", "headline", "article_id", "content_hash")))
 
 docs = RegexTokenizer(inputCol="headline", outputCol="tokens", pattern="[^a-z0-9$%&']+", toLowercase=True).transform(news)
 docs = NGram(n=2, inputCol="tokens", outputCol="bigrams").transform(docs)
@@ -120,7 +122,8 @@ for k in TABLE_SWEEP:
     found.count()
     secs = time.time() - t0
     for t in THRESHOLDS:
-        hit = found.filter(F.col("dist") <= t).count()
+        # count found pairs that are also true pairs (hashing can nudge a distance across the threshold)
+        hit = found.select("a", "b").join(brute.filter(F.col("dist") <= t).select("a", "b"), ["a", "b"]).count()
         rec.append({"tables": k, "max_distance": t, "true_pairs": truth[t], "found": hit, "recall": hit / truth[t] if truth[t] else float("nan"), "seconds": secs})
     found.unpersist()
 rec = pd.DataFrame(rec)
@@ -167,35 +170,87 @@ else:
     print("no labeled_sample.csv yet, skipping precision")
 
 # COMMAND ----------
-# 5. clusters: connected components of pairs at CHOSEN (union find on the driver, pair count is small).
-# the earliest headline (smallest id) is the cluster representative.
-edges = pairs.filter(F.col("dist") <= CHOSEN).select("a", "b").toPandas()
-parent = {}
+# 5. graph analysis: headlines are nodes, pairs at distance <= CHOSEN are edges.
+# connected components (distributed min label propagation) give the near duplicate clusters;
+# the label is the smallest id in the component, i.e. the earliest headline, used as the representative.
+# GraphFrames is used as a cross check when the runtime has it.
+edges = pairs.filter(F.col("dist") <= CHOSEN).select("a", "b").cache()
+n_edges = edges.count()
 
 
-def find(v):
-    parent.setdefault(v, v)
-    while parent[v] != v:
-        parent[v] = parent[parent[v]]
-        v = parent[v]
-    return v
+def checkpoint(frame):
+    """cut the lineage each round so the iterative plan does not grow"""
+    try:
+        return frame.localCheckpoint()
+    except Exception:
+        frame = frame.cache()
+        frame.count()
+        return frame
 
 
-for a, b in edges.itertuples(index=False):
-    ra, rb = find(a), find(b)
-    if ra != rb:
-        parent[max(ra, rb)] = min(ra, rb)
+def connected_components(nodes, edges, max_iter=50):
+    """each round, every node takes the smallest label among itself and its neighbors; stops when no label changes"""
+    both = edges.select(F.col("a").alias("src"), F.col("b").alias("dst")).union(edges.select(F.col("b").alias("src"), F.col("a").alias("dst")))
+    labels = checkpoint(nodes.select(F.col("id").cast("long").alias("id"), F.col("id").cast("long").alias("label")))
+    for rounds in range(1, max_iter + 1):
+        spread = both.join(labels, both.src == labels.id).select(F.col("dst").cast("long").alias("id"), "label")
+        new = checkpoint(labels.union(spread).groupBy("id").agg(F.min("label").alias("label")))
+        changed = new.join(labels.withColumnRenamed("label", "old"), "id").filter("label < old").count()
+        labels = new
+        if changed == 0:
+            return labels, rounds
+    raise RuntimeError(f"connected components did not converge in {max_iter} rounds")
 
-roots = pd.DataFrame({"id": list(parent), "root": [find(v) for v in parent]})
-if len(roots):
-    clustered = docs.join(spark.createDataFrame(roots), "id", "left")
-else:
-    clustered = docs.withColumn("root", F.lit(None).cast("long"))
-clustered = clustered.withColumn("root", F.coalesce("root", F.col("id").cast("long"))).cache()
+
+t0 = time.time()
+labels, rounds = connected_components(docs.select("id"), edges)
+note(f"graph: {kept:,} nodes, {n_edges:,} edges at distance <= {CHOSEN}; connected components converged in {rounds} rounds, {time.time() - t0:.1f} s")
+
+try:
+    from graphframes import GraphFrame
+
+    gf = GraphFrame(docs.select("id"), edges.select(F.col("a").alias("src"), F.col("b").alias("dst")))
+    gcc = gf.connectedComponents(algorithm="graphx")
+    same = gcc.groupBy("component").count().count() == labels.groupBy("label").count().count()
+    note(f"graphframes cross check: same number of components = {same}")
+except Exception as exc:
+    print("graphframes not available, skipping cross check:", type(exc).__name__)
+
+clustered = docs.join(labels.withColumnRenamed("label", "root"), "id").cache()
 
 sizes = clustered.groupBy("root").count()
 multi = sizes.filter("count > 1")
 note(f"distance <= {CHOSEN}: {multi.count():,} clusters with 2+ headlines, largest {sizes.agg(F.max('count')).first()[0]}")
+
+# degree centrality: the headlines with the most near duplicates are the most reprinted stories
+degree = edges.select(F.col("a").alias("id")).union(edges.select(F.col("b").alias("id"))).groupBy("id").count().withColumnRenamed("count", "degree")
+central = degree.orderBy(F.desc("degree")).limit(10).join(docs.select("id", "publication_date", "headline"), "id").orderBy(F.desc("degree"))
+table("most connected headlines (degree centrality)", central.select("degree", "publication_date", "headline").toPandas())
+
+# network figure of the largest components (small subgraph collected to the driver)
+try:
+    import networkx as nx
+
+    big = multi.orderBy(F.desc("count")).limit(6).select("root")
+    nodes_big = clustered.join(big, "root").select("id", "root").limit(400)
+    sub_edges = edges.join(nodes_big.select(F.col("id").alias("a")), "a").join(nodes_big.select(F.col("id").alias("b")), "b").toPandas()
+    color = dict(nodes_big.toPandas().itertuples(index=False))
+    g = nx.Graph()
+    g.add_nodes_from(color)
+    g.add_edges_from(sub_edges[["a", "b"]].itertuples(index=False))
+    roots_order = {r: i for i, r in enumerate(sorted(set(color.values())))}
+    plt.figure(figsize=(8, 6))
+    nx.draw_networkx(g, pos=nx.spring_layout(g, seed=SEED), node_size=25, with_labels=False, width=0.3,
+                     node_color=[roots_order[color[v]] for v in g.nodes], cmap="tab10")
+    plt.axis("off")
+    plt.title(f"largest near duplicate components (edges = jaccard distance <= {CHOSEN})")
+    save("graph_largest_components")
+except ImportError:
+    print("networkx not available, skipping network figure")
+
+# saved for 07_dedup_news_variant (only new files under dedup/)
+docs.select("id", "article_id", "content_hash", "available_at", "symbols").write.mode("overwrite").parquet(f"{OUT}/headline_keys")
+pairs.write.mode("overwrite").parquet(f"{OUT}/pairs")
 
 cs = multi.select("count").toPandas()
 plt.hist(cs["count"], bins=range(2, int(cs["count"].max()) + 2) if len(cs) else 10, log=True)
