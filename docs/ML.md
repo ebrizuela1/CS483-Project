@@ -61,7 +61,7 @@ Do SEC financial reports and FNSPID news headlines improve forecasts of next ses
 
 Predict zero and training mean score the same MAE and RMSE as all three models.
 
-![Forecast errors](docs/figures/ml/forecast_errors.png)
+![Forecast errors](figures/ml/forecast_errors.png)
 
 ### Backtest (test, 229 sessions, after costs)
 
@@ -72,13 +72,13 @@ Predict zero and training mean score the same MAE and RMSE as all three models.
 | equal weight intraday | -17.4% | -1.47 | -20.2% | 687 |
 | 5 day momentum | -14.3% | | -16.3% | |
 
-![Test portfolios](docs/figures/ml/test_portfolios.png)
+![Test portfolios](figures/ml/test_portfolios.png)
 
 ### Feature importance (full model)
 
 Top features: intraday realized volatility, SPY 1 session return, session return, 20 session volatility, 1 day headline count. No report feature in the top 12.
 
-![Feature importance](docs/figures/ml/feature_importance.png)
+![Feature importance](figures/ml/feature_importance.png)
 
 ## Findings
 
