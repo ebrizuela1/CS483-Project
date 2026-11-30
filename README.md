@@ -11,7 +11,7 @@ Team: **Profitable**
 
 ## Problem and Goal
 
-Predict the next session open to close return of each stock from information available at the previous close, then turn the forecast into a long or cash signal and test it after transaction costs. Universe is CAT, XOM, and WMT with SPY as market context, January 2019 to November 2023. Price claims are easy to overfit, so the design uses chronological splits, an untouched test period, and baselines that a useful model must beat.
+Predict the next session open to close return of each stock from information available at the previous close, then turn the forecast into a long or cash signal and test it after transaction costs. Universe is CAT, XOM, WMT, INTC, CVX, KO, COST, MRK, GS, and NKE with SPY as market context, January 2019 to November 2023. Price claims are easy to overfit, so the design uses chronological splits, an untouched test period, and baselines that a useful model must beat.
 
 ### Research Question
 
@@ -80,7 +80,8 @@ Each formal requirement and where it lives: [docs/requirements_checklist.md](doc
 | `src/tradingcs483/` | pipeline package: providers, lake (bronze/silver), features, model, backtest, report, CLI |
 | `configs/` | pipeline run configurations (`demo`, `pilot`, `intraday`, walk-forward folds) |
 | `tests/` | pytest suite (CI: `.github/workflows/tests.yml`) |
-| `docs/` | data selection, environment checkpoint, methodology, news/reports, validation status, Databricks setup, run steps |
+| `docs/ML.md` | research question, method, setup, metrics, results |
+| `docs/` | data selection, Databricks setup, run steps, requirements checklist |
 | `docs/project/`, `Proj-Requirements.pdf` | course proposal and requirements |
 | `databricks.yml` | Databricks bundle config for the VS Code extension |
 | `examples/synthetic_check/` | outputs of an end-to-end synthetic run |
@@ -110,5 +111,4 @@ python -m pytest -q
 python -m tradingcs483 demo --config configs/demo.yaml
 ```
 
-The demo uses synthetic data and only checks the software. See [methodology](docs/methodology.md) and
-[validation status](docs/validation_status.md).
+The demo uses synthetic data and only checks the software. Method and results are in [docs/ML.md](docs/ML.md).
