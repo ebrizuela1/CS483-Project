@@ -68,4 +68,4 @@ never run two copies of 02 on the same `RUN_TAG`.
 
 ## 7. spark dag screenshots
 
-serverless has no spark ui. under a cell output click see performance -> pick a query -> see query profile -> graph view. past runs are in query history (sidebar). the notebook task graphs are the `MAIN_DAG` and `FNSPID_DAG` jobs in jobs & pipelines (tasks tab), saved in `docs/figures/dag_*_job.png`.
+serverless has no spark ui. under a cell output click see performance -> pick a query -> see query profile -> graph view. past runs are in query history (sidebar). the notebook task graphs are the `MAIN_DAG` and `FNSPID_DAG` jobs in jobs & pipelines (tasks tab), saved in `docs/figures/dag/`.

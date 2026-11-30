@@ -121,11 +121,11 @@ The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 - Features, imputation, forest training, and backtest run as Spark jobs on Databricks serverless.
 - Pipeline as a Databricks job (`MAIN_DAG`), one serverless notebook task per stage.
 
-![Pipeline job DAG](figures/dag_pipeline_job.png)
+![Pipeline job DAG](figures/dag/dag_pipeline_job.png)
 
 - Spark execution DAG from `04_model_comparison` (query profile, serverless has no Spark UI). It scans the feature table and the + news test predictions, unions them, shuffles on symbol and date, aggregates, and filters, which checks that every test prediction lines up with its feature row.
 
-![Spark query profile](figures/spark_process.png)
+![Spark query profile](figures/dag/spark_process.png)
 
 ## Limitations
 

@@ -17,6 +17,16 @@ Predict the next session open to close return of each stock from information ava
 
 Do SEC financial reports and FNSPID news headlines improve forecasts of next session open to close returns beyond daily and intraday market data, and does a cost aware trading policy built on them beat cash, equal weight, and momentum strategies?
 
+## Deliverables
+
+Every requirement and where it lives: [docs/requirements_checklist.md](docs/requirements_checklist.md).
+
+| Requirement | Document |
+| --- | --- |
+| 1. data selection | [docs/data_selection.md](docs/data_selection.md) |
+| 3. EDA and cleaning | [docs/EDA.md](docs/EDA.md), per teammate in [docs/eda/](docs/eda/) |
+| 4. machine learning | [docs/ML.md](docs/ML.md) |
+
 ## Data Plan
 
 ### Necessary Data
@@ -66,22 +76,21 @@ FNSPID from Hugging Face, plus the Alpaca, Yahoo Finance, and SEC EDGAR APIs. No
 - **Check in.** Once a week
 - **Code.** Work on branches and merge to `main` through pull requests
 
-## Project requirements
-
-Each formal requirement and where it lives: [docs/requirements_checklist.md](docs/requirements_checklist.md).
-
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | `notebooks/00_setup.py`, `01_ingest.py`, `02_eda_fnspid_full.py`, `ml_smoke_test.py` | full FNSPID ingestion and profiling, serverless ML smoke test (`workspace.profitable`) |
 | `notebooks/01_checkpoint_databricks.py`, `02_historical_sources.ipynb`, `03_multisource_features.ipynb`, `03b_pipeline_eda.py`, `04_model_comparison.ipynb`, `05_results_and_figures.ipynb` | multisource pipeline: checkpoint, sources, features, EDA, model comparison, results (`dataset`) |
+| `notebooks/eda/` | per teammate EDA: features, news, filings, minute bars |
 | `notebooks/TradingCS483_Quickstart.ipynb` | local / Colab walkthrough of the `tradingcs483` CLI |
 | `src/tradingcs483/` | pipeline package: providers, lake (bronze/silver), features, model, backtest, report, CLI |
 | `configs/` | pipeline run configurations (`demo`, `pilot`, `intraday`, walk-forward folds) |
 | `tests/` | pytest suite (CI: `.github/workflows/tests.yml`) |
-| `docs/ML.md` | research question, method, setup, metrics, results |
-| `docs/` | data selection, Databricks setup, run steps, requirements checklist |
+| `docs/data_selection.md`, `docs/EDA.md`, `docs/ML.md` | required reports |
+| `docs/eda/` | per teammate EDA write ups |
+| `docs/figures/` | EDA and ML figures, job and query DAGs |
+| `docs/requirements_checklist.md`, `docs/run.md`, `docs/databricks-setup.md` | requirement map, run steps, CLI setup |
 | `docs/project/`, `Proj-Requirements.pdf` | course proposal and requirements |
 | `databricks.yml` | Databricks bundle config for the VS Code extension |
 | `examples/synthetic_check/` | outputs of an end-to-end synthetic run |
@@ -97,7 +106,7 @@ Setup is in [docs/databricks-setup.md](docs/databricks-setup.md). Full run steps
 
 - `notebooks/00_setup.py` -> `01_ingest.py` -> `02_eda_fnspid_full.py`: full FNSPID into `workspace.profitable`, then profiling.
 - `notebooks/02_historical_sources.ipynb` -> `03` -> `03b_pipeline_eda.py` -> `04` -> `05`: multisource pipeline (sources, features,
-  EDA, random forest comparison, figures). Needs Alpaca keys in a Databricks secret scope, an SEC contact email,
+  EDA, random forest comparison, figures). The `notebooks/eda/` notebooks run any time after `03`. Needs Alpaca keys in a Databricks secret scope, an SEC contact email,
   and catalog, schema, and volume names set in the settings cell of `02_historical_sources.ipynb`.
 
 ### Local tests and synthetic demo
@@ -111,4 +120,4 @@ python -m pytest -q
 python -m tradingcs483 demo --config configs/demo.yaml
 ```
 
-The demo uses synthetic data and only checks the software. Method and results are in [docs/ML.md](docs/ML.md).
+The demo uses synthetic data and only checks the software.
