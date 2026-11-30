@@ -78,36 +78,13 @@ FNSPID from Hugging Face, plus the Alpaca, Yahoo Finance, and SEC EDGAR APIs. No
 - **Check in.** Once a week
 - **Code.** Work on branches and merge to `main` through pull requests
 
-## Repository layout
-
-| Path | Contents |
-| --- | --- |
-| `notebooks/00_setup.py`, `01_ingest.py`, `02_eda_fnspid_full.py`, `ml_smoke_test.py` | full FNSPID ingestion and profiling, serverless ML smoke test (`workspace.profitable`) |
-| `notebooks/01_checkpoint_databricks.py`, `02_historical_sources.ipynb`, `03_multisource_features.ipynb`, `03b_pipeline_eda.py`, `04_model_comparison.ipynb`, `05_results_and_figures.ipynb` | multisource pipeline: checkpoint, sources, features, EDA, model comparison, results (`dataset`) |
-| `notebooks/eda/` | per teammate EDA: features, news, filings, minute bars |
-| `notebooks/TradingCS483_Quickstart.ipynb` | local / Colab walkthrough of the `tradingcs483` CLI |
-| `src/tradingcs483/` | pipeline package: providers, lake (bronze/silver), features, model, backtest, report, CLI |
-| `configs/` | pipeline run configurations (`demo`, `pilot`, `intraday`, walk-forward folds) |
-| `tests/` | pytest suite (CI: `.github/workflows/tests.yml`) |
-| `docs/data_selection.md`, `docs/EDA.md`, `docs/ML.md` | required reports |
-| `docs/eda/` | per teammate EDA write ups |
-| `docs/figures/` | EDA and ML figures, job and query DAGs |
-| `docs/agile_workflow.md` | sprint log, stand-ups, retrospectives, decisions |
-| `docs/requirements_checklist.md`, `docs/run.md`, `docs/databricks-setup.md` | requirement map, run steps, CLI setup |
-| `docs/project/` | course proposal and requirements (`Proj-Requirements.pdf`) |
-| `databricks.yml` | Databricks bundle config for the VS Code extension |
-| `examples/synthetic_check/` | outputs of an end-to-end synthetic run |
-| `Dockerfile`, `compose.yaml`, `.env.example` | local Jupyter + Spark container |
-| `pyproject.toml` / `uv.lock` | project + Databricks extension env (`uv sync`) |
-| `requirements-local.txt` | separate local Spark env for the pipeline and tests (`pip install -r`) |
-
 ## Instructors and graders permissions
 
 No Databricks account is needed to grade. Reports, figures, and Spark DAG screenshots are in [docs/](docs/), and every notebook is in [notebooks/](notebooks/) as source.
 
-Read only access to the team workspace (`dbc-537d718c-4921.cloud.databricks.com`) is available on request. Email any team member the address you sign in to Databricks with.
+Read only access to the team workspace (`dbc-537d718c-4921.cloud.databricks.com`) is available on request(since we do not know grader email). Email any team member the address you sign in to Databricks with.
 
-The team member then runs these steps, with `<email>` as your address.
+<!-- The team member then runs these steps, with `<email>` as your address.
 
 1. Add the user. Run `databricks users create --user-name <email>`, or use settings -> identity and access -> users -> add user.
 2. Grant read only data access in the SQL editor.
@@ -120,9 +97,9 @@ The team member then runs these steps, with `<email>` as your address.
 
 3. Share code and runs with "can view".
    - git folder `/Workspace/Users/astan27@uic.edu/CS483-Project` -> share
-   - jobs `MAIN_DAG` (pipeline) and `FNSPID_DAG` (full FNSPID) -> permissions
+   - jobs `MAIN_DAG` (pipeline) and `FNSPID_DAG` (full FNSPID) -> permissions -->
 
-What you can see after that.
+What you can see once inside Databricks:
 
 | What | Where |
 | --- | --- |
@@ -154,3 +131,27 @@ python -m tradingcs483 demo --config configs/demo.yaml
 ```
 
 The demo uses synthetic data and only checks the software.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `notebooks/00_setup.py`, `01_ingest.py`, `02_eda_fnspid_full.py`, `ml_smoke_test.py` | full FNSPID ingestion and profiling, serverless ML smoke test (`workspace.profitable`) |
+| `notebooks/01_checkpoint_databricks.py`, `02_historical_sources.ipynb`, `03_multisource_features.ipynb`, `03b_pipeline_eda.py`, `04_model_comparison.ipynb`, `05_results_and_figures.ipynb` | multisource pipeline: checkpoint, sources, features, EDA, model comparison, results (`dataset`) |
+| `notebooks/eda/` | per teammate EDA: features, news, filings, minute bars |
+| `notebooks/TradingCS483_Quickstart.ipynb` | local / Colab walkthrough of the `tradingcs483` CLI |
+| `src/tradingcs483/` | pipeline package: providers, lake (bronze/silver), features, model, backtest, report, CLI |
+| `configs/` | pipeline run configurations (`demo`, `pilot`, `intraday`, walk-forward folds) |
+| `tests/` | pytest suite (CI: `.github/workflows/tests.yml`) |
+| `docs/data_selection.md`, `docs/EDA.md`, `docs/ML.md` | required reports |
+| `docs/eda/` | per teammate EDA write ups |
+| `docs/figures/` | EDA and ML figures, job and query DAGs |
+| `docs/agile_workflow.md` | sprint log, stand-ups, retrospectives, decisions |
+| `docs/requirements_checklist.md`, `docs/run.md`, `docs/databricks-setup.md` | requirement map, run steps, CLI setup |
+| `docs/project/` | course proposal and requirements (`Proj-Requirements.pdf`) |
+| `databricks.yml` | Databricks bundle config for the VS Code extension |
+| `examples/synthetic_check/` | outputs of an end-to-end synthetic run |
+| `examples/fnspid_sip_*_full/` | result CSVs of the Databricks runs in `docs/ML.md` (model and portfolio comparison, feature importance, daily backtest) |
+| `Dockerfile`, `compose.yaml`, `.env.example` | local Jupyter + Spark container |
+| `pyproject.toml` / `uv.lock` | project + Databricks extension env (`uv sync`) |
+| `requirements-local.txt` | separate local Spark env for the pipeline and tests (`pip install -r`) |

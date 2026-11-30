@@ -1,0 +1,6 @@
+completed_shards,normalized_file_bytes,rows,source,table
+11,574343,12210,daily,`dataset`.`source_data`.`fnspid_sip_10_2022test_full_daily`
+528,72258764,5379225,minutes,`dataset`.`source_data`.`fnspid_sip_10_2022test_full_minutes`
+1,6474268,42389,news,`dataset`.`source_data`.`fnspid_sip_10_2022test_full_news`
+10,9193268,241,filings,`dataset`.`source_data`.`fnspid_sip_10_2022test_full_filings`
+10,66062,7535,financial_snapshots,`dataset`.`source_data`.`fnspid_sip_10_2022test_full_financial_snapshots`

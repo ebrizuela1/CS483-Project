@@ -53,7 +53,7 @@ The main run covers CAT, XOM, WMT, INTC, CVX, KO, COST, MRK, GS, and NKE, with S
 
 ## Results
 
-Run `fnspid_sip_10_2019_full`, experiment `rf_20261130T030515_831d4b`.
+Run `fnspid_sip_10_2019_full`, experiment `rf_20261130T030515_831d4b`. Result CSVs for every run below are in [examples/](../examples/), one folder per run.
 
 ### Forecasts (test, 2,290 rows)
 
