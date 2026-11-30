@@ -49,7 +49,7 @@ CONFIG_PATH = '/Volumes/dataset/source_data/project_files/TradingCS483_multisour
 1. `03_multisource_features.ipynb` with the `CONFIG_PATH` above -> gold feature table
 2. `03b_pipeline_eda.py`, set `RUN` to the run tag plus `_full` -> stats, outliers, integrity checks, `stats.md` and figures in the run `eda/` folder
 3. `04_model_comparison.ipynb`, same `CONFIG_PATH`, `RUN_ID = ""` for a new experiment, cost and rf grid in its settings cell -> three random forest variants (market, + reports, + news), test metrics, portfolio vs baselines
-4. `05_results_and_figures.ipynb`, same `CONFIG_PATH`, `EXPERIMENT = "latest"` -> csvs, png figures, `results.html`, `presentation_notes.md` in `experiments/<run_id>/presentation/`
+4. `05_results_and_figures.ipynb`, same `CONFIG_PATH`, `EXPERIMENT = "latest"` -> csvs, png figures, `results.html` in `experiments/<run_id>/presentation/`
 
 ## 5. new data collection
 
