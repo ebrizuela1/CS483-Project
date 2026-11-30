@@ -30,12 +30,12 @@ Data comes from public datasets or is scraped from relevant websites.
 
 ### Where
 
-| Source                                                                                                                                                                                    | Contents                                  | Time Estimate |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------- |
-| FNSPID ([GitHub](https://github.com/Zdong104/FNSPID_Financial_News_Dataset), [Hugging Face](https://huggingface.co/datasets/Zihan1004/FNSPID), [arXiv](https://arxiv.org/abs/2402.06698)) | daily prices (5,231 tickers, 1962 to 2023), news (tagged from 2009) | Hours         |
-| [Alpaca Market Data API](https://docs.alpaca.markets/docs/historical-stock-data-1) | minute bars, needs API keys | Hours |
-| [Yahoo Finance via yfinance](https://github.com/ranaroussi/yfinance) | daily bars, no key | Hours |
-| [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | Filings, earnings releases, and footnotes | 1 to 2 days |
+| Source | Contents |
+| --- | --- |
+| FNSPID ([GitHub](https://github.com/Zdong104/FNSPID_Financial_News_Dataset), [Hugging Face](https://huggingface.co/datasets/Zihan1004/FNSPID), [arXiv](https://arxiv.org/abs/2402.06698)) | daily prices (5,231 tickers, 1962 to 2023), news (tagged from 2009) |
+| [Alpaca Market Data API](https://docs.alpaca.markets/docs/historical-stock-data-1) | minute bars, needs API keys |
+| [Yahoo Finance via yfinance](https://github.com/ranaroussi/yfinance) | daily bars, no key |
+| [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | Filings, earnings releases, and footnotes |
 
 ## Data Mining Task
 
@@ -74,8 +74,8 @@ Each formal requirement and where it lives: [docs/requirements_checklist.md](doc
 
 | Path | Contents |
 | --- | --- |
-| `notebooks/00_setup.py`, `01_ingest.py`, `02_eda.py`, `ml_smoke_test.py` | FNSPID ingestion, EDA, and serverless ML smoke test on Databricks (`workspace.profitable`) |
-| `notebooks/01_checkpoint_databricks.py`, `02_historical_sources.ipynb` … `05_results_and_figures.ipynb` | multisource pipeline notebooks: checkpoint, sources, features, model comparison, results |
+| `notebooks/00_setup.py`, `01_ingest.py`, `02_eda_fnspid_full.py`, `ml_smoke_test.py` | full FNSPID ingestion and profiling, serverless ML smoke test (`workspace.profitable`) |
+| `notebooks/01_checkpoint_databricks.py`, `02_historical_sources.ipynb`, `03_multisource_features.ipynb`, `03b_pipeline_eda.py`, `04_model_comparison.ipynb`, `05_results_and_figures.ipynb` | multisource pipeline: checkpoint, sources, features, EDA, model comparison, results (`dataset`) |
 | `notebooks/TradingCS483_Quickstart.ipynb` | local / Colab walkthrough of the `tradingcs483` CLI |
 | `src/tradingcs483/` | pipeline package: providers, lake (bronze/silver), features, model, backtest, report, CLI |
 | `configs/` | pipeline run configurations (`demo`, `pilot`, `intraday`, walk-forward folds) |
@@ -94,9 +94,9 @@ Each formal requirement and where it lives: [docs/requirements_checklist.md](doc
 
 Setup is in [docs/databricks-setup.md](docs/databricks-setup.md). Full run steps (access, notebook order, settings, outputs) are in [docs/run.md](docs/run.md).
 
-- `notebooks/00_setup.py` -> `01_ingest.py` -> `02_eda.py`: FNSPID into `workspace.profitable`, then EDA.
-- `notebooks/02_historical_sources.ipynb` -> `03` -> `04` -> `05`: multisource pipeline (sources, features,
-  random forest comparison, figures). Needs Alpaca keys in a Databricks secret scope, an SEC contact email,
+- `notebooks/00_setup.py` -> `01_ingest.py` -> `02_eda_fnspid_full.py`: full FNSPID into `workspace.profitable`, then profiling.
+- `notebooks/02_historical_sources.ipynb` -> `03` -> `03b_pipeline_eda.py` -> `04` -> `05`: multisource pipeline (sources, features,
+  EDA, random forest comparison, figures). Needs Alpaca keys in a Databricks secret scope, an SEC contact email,
   and catalog, schema, and volume names set in the settings cell of `02_historical_sources.ipynb`.
 
 ### Local tests and synthetic demo

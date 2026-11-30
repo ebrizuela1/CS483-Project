@@ -23,11 +23,18 @@ baseline is the khoi pipeline. real run done on nov 26: `fnspid_sip_cat_xom_wmt_
 - [x] goal and research question state the baseline task (next session open to close return, cat xom wmt, prices vs + reports vs + news, after costs)
 - [x] layout table lists databricks.yml, docs/project, plus project requirements table with status
 
+## code
+
+- [x] `notebooks/03b_pipeline_eda.py` (runs after 03, before 04), stats, per stock iqr and z outliers, integrity checks, 5 plots in the run `eda/` folder. ran on databricks, success
+- [x] old eda kept as `notebooks/02_eda_fnspid_full.py` (full fnspid profiling, code behind the veracity findings)
+- [ ] commit executed copies of `02_historical_sources` to `05_results_and_figures` from the khoi workspace (code cells identical, adds outputs)
+- [ ] `02_historical_sources.ipynb` intro cell matches its settings cell
+
 ## results (access ready)
 
-- [ ] pull figures and csvs from the run `presentation/` folder (feature_importance, forecast_errors, test_portfolios, model_comparison, portfolio_comparison, data_catalog)
+- [ ] pull figures and csvs from the run `presentation/` folder (feature_importance, forecast_errors, test_portfolios, model_comparison, portfolio_comparison, data_catalog)ye
 - [ ] `ML.md`: research question, splits, three variants, metrics, portfolio vs baselines, figures, spark dag screenshot
-- [ ] `EDA.md`: stats and outliers on daily and minute tables, plus fnspid numbers from `02_eda.py`, spark dag screenshot
+- [ ] `EDA.md`: stats and outliers on daily and minute tables, plus fnspid numbers from `02_eda_fnspid_full.py`, spark dag screenshot
 - [ ] spark dag screenshot, rerun one cell of `03_multisource_features` or `04_model_comparison`, or khoi run history
 
 ## docs/data_selection.md (required deliverable)
@@ -52,7 +59,7 @@ baseline is the khoi pipeline. real run done on nov 26: `fnspid_sip_cat_xom_wmt_
 ## cleanup (verified safe)
 
 - [x] delete `notebooks/02_old(ALPACA news not work).ipynb`
-- [x] delete `notebooks/config.py`, constants inlined in 00_setup, 01_ingest, 02_eda, notebooks use the databricks `spark` session
+- [x] delete `notebooks/config.py`, constants inlined in 00_setup, 01_ingest, 02_eda_fnspid_full, notebooks use the databricks `spark` session
 - [x] delete merged remote branches `Khoi-dev`, `dillon-dev`, `fix/SmokeTest`
 - [x] close superseded issues #7, #11, #13 to #16. open as reference #12, #19. open and needed #10, #17, #18
 - [ ] reword #10, #17, #18 for the baseline
@@ -66,9 +73,21 @@ baseline is the khoi pipeline. real run done on nov 26: `fnspid_sip_cat_xom_wmt_
 - [ ] merge pr #27, then this branch
 - [ ] delete todo.md
 
-## optional
+## 10 stock run (decide before final numbers)
 
-- [ ] 10 stock run under a new `RUN_TAG` (448 tickers have headlines every month 2019 to nov 2023), only after cleanup
+- [ ] run `02_historical_sources` to `05_results_and_figures` from own git folder (not khoi workspace copy), `RUN_TAG = "fnspid_sip_10_2019"`, own `SEC_CONTACT_EMAIL`, same dates and splits, run 04 in the ui with environment 4+
+- [ ] stocks: CAT, XOM, WMT, INTC, CVX, KO, COST, MRK, GS, NKE (+ SPY benchmark)
+- spare tickers if the news gate fails (us 10-k filers, headlines every month 2019 to nov 2023, prices full range): T, AMD, GE, WFC, GILD, V, OXY, ABBV, WBA, CMG, FDX, NEE, ADBE, CMCSA, PEP, VRTX, ORCL, TSCO, UPS, EBAY, EA, EOG, DVN, BIIB, NEM
+- avoid: foreign filers BHP, TSM, BIDU, ENB, SU (no 10-k), GLD (etf). fail the gate: AAPL, MSFT, AMZN, GOOGL, JPM, JNJ
+- measured timing of the 3 stock run: minute download 9.4 min (2.1 s per chunk, sequential, 0.36 s pause per request), compute about 35 min total. 10 stocks about 1 to 1.3 h. keep cells moving, last run lost about 43 min idle between cells
+- [ ] then repoint `RUN` in `03b_pipeline_eda.py` and rerun eda
+- fallback: present the 3 stock run if the 10 stock run is not done
+
+## databricks cleanup
+
+- [ ] archive 7 old run folders into `TradingCS483_multisource/_archive/` (v1_sample, fnspid_v2_sample, fnspid_v2_full, fnspid_2020_full, fnspid_2020_04_full, fnspid_sip_2018_full, fnspid_sip_2020_full). sip_2018 and sip_2020 hold the news gate evidence for the 3 stock universe
+- [ ] drop 18 sample tables `multisource_v1_sample_*`, `multisource_fnspid_v2_sample_*` in `dataset.source_data`
+- [ ] optional: delete one of the two identical 23 gb fnspid nasdaq csv copies
 
 ## methods (decide last)
 

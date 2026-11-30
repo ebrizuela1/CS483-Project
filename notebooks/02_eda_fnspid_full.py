@@ -1,4 +1,5 @@
 # Databricks notebook source
+# profiles the full fnspid tables in workspace.profitable (volume, duplicates, untagged rows, timestamps, coverage). pipeline eda is 03b_pipeline_eda.py
 import os
 
 import matplotlib.pyplot as plt
