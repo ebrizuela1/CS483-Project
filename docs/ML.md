@@ -6,6 +6,10 @@ Team Profitable, Requirement 4. Universe CAT, XOM, WMT, INTC, CVX, KO, COST, MRK
 
 Do SEC financial reports and FNSPID news headlines improve forecasts of next session open to close returns beyond daily and intraday market data, and does a cost aware long or cash policy built on them beat cash, equal weight, and momentum?
 
+### Additional question (4 credit analysis)
+
+Does adding more data make a better predictive model? An analyst usually narrows a decision to a few relevant signals, so extra inputs may add noise instead of information. The nested variants (market, + reports, + news) and the 3 vs 10 stock comparison answer this.
+
 ## Method
 
 We regress `target_return = close[t+1] / open[t+1] - 1` for each stock and session with a `pyspark.ml` `RandomForestRegressor`, pooled across stocks (ticker is not an input), then turn the forecast into a long or cash signal. Forests handle heavy tailed returns without scaling and give feature importance. Three nested variants (each adds one source to the one before) run on identical rows, so any difference comes from the added source.
@@ -99,6 +103,10 @@ Same code, dates, splits, grid, and costs. The 3 stock run is `fnspid_sip_cat_xo
 
 The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 
+![Forecast errors, 3 stocks](figures/ml/forecast_errors_3.png)
+
+![Test portfolios, 3 stocks](figures/ml/test_portfolios_3.png)
+
 ## Findings
 
 - No model forecasts better than predicting zero or beats always up on direction (0.492 at best vs 0.513, about 2 standard errors below).
@@ -115,7 +123,9 @@ The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 
 ![Pipeline job DAG](figures/dag_pipeline_job.png)
 
-- Spark execution DAG: [pending, query profile of `04_model_comparison`]
+- Spark execution DAG from `04_model_comparison` (query profile, serverless has no Spark UI). It scans the feature table and the + news test predictions, unions them, shuffles on symbol and date, aggregates, and filters, which checks that every test prediction lines up with its feature row.
+
+![Spark query profile](figures/spark_process.png)
 
 ## Limitations
 
@@ -127,3 +137,14 @@ The + reports gain on 3 stocks did not survive a test set 3.3 times larger.
 ## Reproduce
 
 Run steps in [run.md](run.md). Notebooks `02_historical_sources` -> `03_multisource_features` -> `04_model_comparison` -> `05_results_and_figures`.
+
+## Additional analysis and future work
+
+More data did not help here. Adding reports and news left forecast error unchanged, and the 3 stock gain vanished at 10 stocks, so unrelated inputs can dilute a model rather than inform it. Future work is choosing which tickers to train together and filtering which information reaches the model.
+
+1. Embed all collected information (prices, filings, headlines) into one d dimensional vector space.
+2. Use attention to select which pieces of information are relevant for each prediction.
+3. Control the order data is fed in, starting with strict chronological order.
+4. Replace the word list with a transformer model, for example fine tuned like FinBERT.
+
+This pipeline needs GPU or distributed training. Google Colab offers free GPUs for students, which is a reasonable start.
