@@ -140,6 +140,10 @@ Run steps in [run.md](run.md). Notebooks `02_historical_sources` -> `03_multisou
 
 ## Additional analysis and future work
 
+### Near duplicate headlines
+
+We used MinHash LSH in PySpark to find reworded or republished FNSPID headlines, then grouped them into stories with connected components. 37% of headlines ahve a close copy. Retraining a decision tree resulted in no changes in overall forecast error but rather simply changed the amount of news counts. Both versions still chose cash. As a result, duplicate headlines were not the reason why news seemed to not have an effect on the performance.
+
 More data did not help here. Adding reports and news left forecast error unchanged, and the 3 stock gain vanished at 10 stocks, so unrelated inputs can dilute a model rather than inform it. Future work is choosing which tickers to train together and filtering which information reaches the model.
 
 1. Embed all collected information (prices, filings, headlines) into one d dimensional vector space.

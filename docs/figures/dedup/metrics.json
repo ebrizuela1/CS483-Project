@@ -1,0 +1,394 @@
+{
+  "reported_run_id": "rf_20261130T030515_831d4b",
+  "max_distance": 0.5,
+  "dropped_ticker_headline_rows": 13835,
+  "feature_table": "`dataset`.`features_and_predictions`.`fnspid_sip_10_2019_full_features`",
+  "feature_table_version": 1,
+  "refit_vs_reported_rmse_gap": 0.0,
+  "models": [
+    {
+      "variant": "market_reports_news",
+      "selected_parameters": {
+        "maxDepth": 4,
+        "numTrees": 40
+      },
+      "validation_rmse": 0.011850756153339146,
+      "candidate_scores": [
+        {
+          "parameters": {
+            "maxDepth": 4,
+            "numTrees": 40
+          },
+          "validation_rmse": 0.011850756153339146
+        },
+        {
+          "parameters": {
+            "maxDepth": 6,
+            "numTrees": 80
+          },
+          "validation_rmse": 0.011860987368552999
+        }
+      ],
+      "policy": {
+        "mode": "cash",
+        "threshold": null,
+        "validation_log_growth": 0.0,
+        "validation_trades": 0
+      },
+      "policy_candidates": [
+        {
+          "mode": "cash",
+          "threshold": null,
+          "validation_log_growth": 0.0,
+          "validation_trades": 0
+        },
+        {
+          "mode": "threshold",
+          "threshold": 0.0010005002501249916,
+          "validation_log_growth": -0.001281902663719063,
+          "validation_trades": 106
+        },
+        {
+          "mode": "threshold",
+          "threshold": 0.0020005002501249916,
+          "validation_log_growth": -0.005062700409206041,
+          "validation_trades": 24
+        },
+        {
+          "mode": "threshold",
+          "threshold": 0.0030005002501249916,
+          "validation_log_growth": -0.0010856925749356556,
+          "validation_trades": 9
+        }
+      ],
+      "interval_radius": 0.02630032668217707,
+      "test_metrics": {
+        "test_rows": 2290,
+        "mae": 0.009427628650107071,
+        "rmse": 0.012742631271494508,
+        "direction_accuracy": 0.48951965065502184,
+        "always_up_accuracy": 0.5131004366812227,
+        "interval_coverage": 0.9532751091703057
+      },
+      "feature_importance": [
+        {
+          "feature": "return_1",
+          "importance": 0.0872465314942569
+        },
+        {
+          "feature": "return_5",
+          "importance": 0.04429067855901085
+        },
+        {
+          "feature": "return_20",
+          "importance": 0.042444554069959284
+        },
+        {
+          "feature": "volatility_20",
+          "importance": 0.07309842480058375
+        },
+        {
+          "feature": "relative_volume_20",
+          "importance": 0.04589848665857692
+        },
+        {
+          "feature": "session_return",
+          "importance": 0.0686297079641948
+        },
+        {
+          "feature": "daily_range",
+          "importance": 0.024480833676396817
+        },
+        {
+          "feature": "benchmark_return_1",
+          "importance": 0.11239783245177737
+        },
+        {
+          "feature": "benchmark_return_5",
+          "importance": 0.05784073872533232
+        },
+        {
+          "feature": "intraday_rv",
+          "importance": 0.10158232744176661
+        },
+        {
+          "feature": "intraday_up_fraction",
+          "importance": 0.03472689373115672
+        },
+        {
+          "feature": "last_hour_volume_share",
+          "importance": 0.03562018229485531
+        },
+        {
+          "feature": "minute_coverage",
+          "importance": 0.030340039591311457
+        },
+        {
+          "feature": "intraday_missing",
+          "importance": 0.0
+        },
+        {
+          "feature": "report_age_days",
+          "importance": 0.04772637244732771
+        },
+        {
+          "feature": "report_tone",
+          "importance": 0.039131856124590345
+        },
+        {
+          "feature": "report_log_words",
+          "importance": 0.005601334228166133
+        },
+        {
+          "feature": "revenue_growth",
+          "importance": 0.0190972959959189
+        },
+        {
+          "feature": "profit_margin",
+          "importance": 0.0164101115990668
+        },
+        {
+          "feature": "liabilities_to_assets",
+          "importance": 0.028230520917619656
+        },
+        {
+          "feature": "report_missing",
+          "importance": 0.0
+        },
+        {
+          "feature": "revenue_growth_missing",
+          "importance": 0.000308683658600387
+        },
+        {
+          "feature": "profit_margin_missing",
+          "importance": 0.0028535327889592436
+        },
+        {
+          "feature": "liabilities_to_assets_missing",
+          "importance": 0.0
+        },
+        {
+          "feature": "news_count_1d",
+          "importance": 0.01494481772988534
+        },
+        {
+          "feature": "news_count_7d",
+          "importance": 0.021231019669032777
+        },
+        {
+          "feature": "news_mean_tone",
+          "importance": 0.011231145705823588
+        },
+        {
+          "feature": "news_negative_fraction",
+          "importance": 0.0015193348966208112
+        },
+        {
+          "feature": "news_log_words",
+          "importance": 0.03311674277920919
+        }
+      ],
+      "portfolio": {
+        "sessions": 229,
+        "net_return": 0.0,
+        "max_drawdown": 0.0,
+        "annualized_volatility": 0.0,
+        "sharpe_zero_cash_rate": null,
+        "trades": 0,
+        "gross_return": 0.0
+      }
+    },
+    {
+      "variant": "market_reports_news_dedup",
+      "selected_parameters": {
+        "maxDepth": 4,
+        "numTrees": 40
+      },
+      "validation_rmse": 0.01184248676936845,
+      "candidate_scores": [
+        {
+          "parameters": {
+            "maxDepth": 4,
+            "numTrees": 40
+          },
+          "validation_rmse": 0.01184248676936845
+        },
+        {
+          "parameters": {
+            "maxDepth": 6,
+            "numTrees": 80
+          },
+          "validation_rmse": 0.011855511785713277
+        }
+      ],
+      "policy": {
+        "mode": "cash",
+        "threshold": null,
+        "validation_log_growth": 0.0,
+        "validation_trades": 0
+      },
+      "policy_candidates": [
+        {
+          "mode": "cash",
+          "threshold": null,
+          "validation_log_growth": 0.0,
+          "validation_trades": 0
+        },
+        {
+          "mode": "threshold",
+          "threshold": 0.0010005002501249916,
+          "validation_log_growth": -0.005933243885121653,
+          "validation_trades": 98
+        },
+        {
+          "mode": "threshold",
+          "threshold": 0.0020005002501249916,
+          "validation_log_growth": 0.005116952132569455,
+          "validation_trades": 28
+        },
+        {
+          "mode": "threshold",
+          "threshold": 0.0030005002501249916,
+          "validation_log_growth": 0.000573244977402071,
+          "validation_trades": 9
+        }
+      ],
+      "interval_radius": 0.026280629397263326,
+      "test_metrics": {
+        "test_rows": 2290,
+        "mae": 0.009458190409098295,
+        "rmse": 0.012793118509958554,
+        "direction_accuracy": 0.4829694323144105,
+        "always_up_accuracy": 0.5131004366812227,
+        "interval_coverage": 0.9537117903930131
+      },
+      "feature_importance": [
+        {
+          "feature": "return_1",
+          "importance": 0.08809412509881459
+        },
+        {
+          "feature": "return_5",
+          "importance": 0.03275509626537078
+        },
+        {
+          "feature": "return_20",
+          "importance": 0.02569914500331979
+        },
+        {
+          "feature": "volatility_20",
+          "importance": 0.07729061006135772
+        },
+        {
+          "feature": "relative_volume_20",
+          "importance": 0.03805252400357105
+        },
+        {
+          "feature": "session_return",
+          "importance": 0.08163208975721678
+        },
+        {
+          "feature": "daily_range",
+          "importance": 0.032063366737948934
+        },
+        {
+          "feature": "benchmark_return_1",
+          "importance": 0.10486911492314507
+        },
+        {
+          "feature": "benchmark_return_5",
+          "importance": 0.03405497248969808
+        },
+        {
+          "feature": "intraday_rv",
+          "importance": 0.12932257275034142
+        },
+        {
+          "feature": "intraday_up_fraction",
+          "importance": 0.03344117840773271
+        },
+        {
+          "feature": "last_hour_volume_share",
+          "importance": 0.03950484510427743
+        },
+        {
+          "feature": "minute_coverage",
+          "importance": 0.019586367955200745
+        },
+        {
+          "feature": "intraday_missing",
+          "importance": 0.0
+        },
+        {
+          "feature": "report_age_days",
+          "importance": 0.03977761391904752
+        },
+        {
+          "feature": "report_tone",
+          "importance": 0.022166077392472935
+        },
+        {
+          "feature": "report_log_words",
+          "importance": 0.02720718913405801
+        },
+        {
+          "feature": "revenue_growth",
+          "importance": 0.009833498626562728
+        },
+        {
+          "feature": "profit_margin",
+          "importance": 0.030556466024497984
+        },
+        {
+          "feature": "liabilities_to_assets",
+          "importance": 0.01205068713451851
+        },
+        {
+          "feature": "report_missing",
+          "importance": 0.0
+        },
+        {
+          "feature": "revenue_growth_missing",
+          "importance": 0.0006279115763074729
+        },
+        {
+          "feature": "profit_margin_missing",
+          "importance": 0.0
+        },
+        {
+          "feature": "liabilities_to_assets_missing",
+          "importance": 0.0017221448024779447
+        },
+        {
+          "feature": "news_count_1d",
+          "importance": 0.021422845680124005
+        },
+        {
+          "feature": "news_count_7d",
+          "importance": 0.03806766302629937
+        },
+        {
+          "feature": "news_mean_tone",
+          "importance": 0.016553566959841427
+        },
+        {
+          "feature": "news_negative_fraction",
+          "importance": 0.010471992392734226
+        },
+        {
+          "feature": "news_log_words",
+          "importance": 0.03317633477306298
+        }
+      ],
+      "portfolio": {
+        "sessions": 229,
+        "net_return": 0.0,
+        "max_drawdown": 0.0,
+        "annualized_volatility": 0.0,
+        "sharpe_zero_cash_rate": null,
+        "trades": 0,
+        "gross_return": 0.0
+      }
+    }
+  ]
+}
